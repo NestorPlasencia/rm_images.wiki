@@ -5,7 +5,7 @@
 En la etapa de desarrollo de productos digitales para la web, tenemos dos perfiles muy comunes el frontend developer y el backend developer, para entender sus funciones y campos de desarrollo te presentamos el siguiente video.
 
 
-[![Roles digitales](https://img.youtube.com/vi/ge4h5uJN6KI/0.jpg)](https://www.youtube.com/watch?v=ge4h5uJN6KI&t=6m30s)
+[![Roles digitales](https://img.youtube.com/vi/ge4h5uJN6KI/0.jpg)](https://www.youtube.com/watch?v=ge4h5uJN6KI&t=6m30s){:target="_blank"}
 
 Ahora que conocemos la parte del desarrollo de un producto digital de la que está encargado un backend developer, veamos cómo funciona una aplicación web como el ejemplo mostrado de airbnb.
 
