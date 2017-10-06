@@ -17,7 +17,7 @@ Una aplicación Web es un sitio Web que contiene páginas con contenido variable
 Por ejemplo cada vez que abres la página de YouTube aparece una lista de videos diferentes para cada usuario, y se actualiza según el contenido que consumas. 
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/google_busqueda.PNG">
+  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/youtube_recomendaciones.PNG">
 </p>
 
 Las aplicaciones Web se crean en respuesta a diversas necesidades o problemas. A continuación se describen los usos más habituales de las aplicaciones Web y se proporciona un ejemplo.
@@ -31,7 +31,7 @@ Las aplicaciones Web pueden tener numerosos usos, tanto para los visitantes como
 Este tipo de aplicación web ofrece a los visitantes la posibilidad de buscar contenido, organizarlo y navegar por él de la manera que estimen oportuna. 
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/logo_hackspace.png">
+  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/google_busqueda.PNG">
 </p>
  
 * Recoger, guardar y analizar datos suministrados por los visitantes de los sitios.
@@ -39,7 +39,7 @@ Este tipo de aplicación web ofrece a los visitantes la posibilidad de buscar co
 En el pasado, los datos introducidos en los formularios HTML se enviaban como mensajes de correo electrónico a los empleados o a aplicaciones CGI para su procesamiento. Una aplicación Web permite guardar datos de formularios directamente en una base de datos, además de extraer datos y crear informes basados en la Web para su análisis. Ejemplos de ello son las páginas de los bancos en línea, las páginas de tiendas en línea, las encuestas y los formularios con datos suministrados por el usuario.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/logo_hackspace.png">
+  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/facebook_registro.PNG">
 </p>
  
 * Actualizar sitios Web cuyo contenido cambia constantemente.
@@ -47,7 +47,7 @@ En el pasado, los datos introducidos en los formularios HTML se enviaban como me
 Una aplicación Web evita al diseñador Web tener que actualizar continuamente el código HTML del sitio. Los proveedores de contenido, como los editores de noticias, proporcionan el contenido a la aplicación Web y ésta actualiza el sitio automáticamente. 
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/logo_hackspace.png">
+  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/partido_envivo.PNG">
 </p>
 
 ## Funcionamiento de una aplicación Web
@@ -62,7 +62,7 @@ Un servidor Web es un software que suministra páginas Web en respuesta a las pe
 La petición de una página se genera cuando el usuario hace clic en un vínculo de una página Web, elige un marcador en un navegador o introduce una URL en el cuadro de texto Dirección del navegador.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/logo_hackspace.png">
+  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/facebook_url.PNG">
 </p>
  
 El contenido final de una página Web estática lo determina el diseñador de la página y no cambia cuando se solicita la página. A continuación se incluye un ejemplo:
@@ -84,7 +84,7 @@ El diseñador escribe todas y cada una de las líneas de código HTML de la pág
 Cuando el servidor Web recibe una petición de una página estática, el servidor lee la solicitud, localiza la página y la envía al navegador solicitante, como se muestra en el siguiente ejemplo:
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/logo_hackspace.png">
+  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/web_estatica.jpg">
 </p>
  
 1. El navegador web solicita la página estática. 
@@ -100,7 +100,7 @@ Cuando un servidor Web recibe una petición para mostrar una página Web estáti
 El servidor de aplicaciones lee el código de la página, finaliza la página en función de las instrucciones del código y elimina el código de la página. El resultado es una página estática que el servidor de aplicaciones devuelve al servidor Web, que a su vez la envía al navegador solicitante. Lo único que el navegador recibe cuando llega la página es código HTML puro. A continuación se incluye una vista de este proceso: 
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/logo_hackspace.png">
+  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/web_dinamica.jpg">
 </p>
 
 1. El navegador web solicita la página dinámica. 
@@ -118,7 +118,7 @@ El uso de una base de datos para almacenar contenido permite separar el diseño 
 En el siguiente ejemplo se muestra el proceso de consulta de base de datos y de devolución de los datos al navegador:
  
 <p align="center">
-  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/logo_hackspace.png">
+  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/web_base de datos.jpg">
 </p>
 
 1. El navegador web solicita la página dinámica. 
