@@ -17,7 +17,7 @@ Una aplicación Web es un sitio Web que contiene páginas con contenido variable
 Por ejemplo cada vez que abres la página de YouTube aparece una lista de videos diferentes para cada usuario, y se actualiza según el contenido que consumas. 
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/logo_hackspace.png">
+  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/google_busqueda.PNG">
 </p>
 
 Las aplicaciones Web se crean en respuesta a diversas necesidades o problemas. A continuación se describen los usos más habituales de las aplicaciones Web y se proporciona un ejemplo.
