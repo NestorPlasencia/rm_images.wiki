@@ -1,8 +1,16 @@
-Roles en el desarrollo de productos digitales.
+# Introducción
+
+## Roles en el desarrollo de productos digitales.
+
 En la etapa de desarrollo de productos digitales para la web, tenemos dos perfiles muy comunes el frontend developer y el backend developer, para entender sus funciones y campos de desarrollo te presentamos el siguiente video.
-https://www.youtube.com/watch?v=ge4h5uJN6KI&t=6m30s
+
+
+[![Roles digitales](https://img.youtube.com/vi/ge4h5uJN6KI/0.jpg)](https://www.youtube.com/watch?v=ge4h5uJN6KI&t=6m30s)
+
 Ahora que conocemos la parte del desarrollo de un producto digital de la que está encargado un backend developer, veamos cómo funciona una aplicación web como el ejemplo mostrado de airbnb.
-¿Qué es una aplicación web?
+
+## ¿Qué es una aplicación web?
+
 Una aplicación Web es un sitio Web que contiene páginas con contenido variable, parcialmente o en su totalidad. El contenido final de una página se determina sólo cuando el usuario solicita cierta información del servidor Web. Dado que el contenido final de la página varía de una petición a otra, este tipo de página se denomina página dinámica.
  
 Por ejemplo cada vez que abres la página de YouTube tuve aparece una lista de videos diferentes para cada usuario, y se actualiza según el contenido que consumas. 
