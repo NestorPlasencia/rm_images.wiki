@@ -46,6 +46,7 @@ Un servidor Web es un software que suministra páginas Web en respuesta a las pe
 La petición de una página se genera cuando el usuario hace clic en un vínculo de una página Web, elige un marcador en un navegador o introduce una URL en el cuadro de texto Dirección del navegador.
  
 El contenido final de una página Web estática lo determina el diseñador de la página y no cambia cuando se solicita la página. A continuación se incluye un ejemplo:
+
 ```html
 <!DOCTYPE html>
   <html>
@@ -58,19 +59,20 @@ El contenido final de una página Web estática lo determina el diseñador de la
     </body>
 </html>
 ```
-
 El diseñador escribe todas y cada una de las líneas de código HTML de la página antes de colocarla en el servidor. El código HTML no cambia una vez colocado en el servidor y por ello, este tipo de páginas se denomina página estática.
 Cuando el servidor Web recibe una petición de una página estática, el servidor lee la solicitud, localiza la página y la envía al navegador solicitante, como se muestra en el siguiente ejemplo:
  
-
 1. El navegador web solicita la página estática. 
 2. El servidor localiza la página. 
 3. El servidor Web envía la página al navegador solicitante. 
+
 En el caso de las aplicaciones Web, algunas líneas de código no están determinadas cuando el usuario solicita la página. Estas líneas deben determinarse mediante algún mecanismo antes de enviar la página al navegador. En la siguiente sección se describe dicho mecanismo.
-Procesamiento de páginas dinámicas
+
+## Procesamiento de páginas dinámicas
+
 Cuando un servidor Web recibe una petición para mostrar una página Web estática, el servidor la envía directamente al navegador que la solicita. Cuando el servidor Web recibe una petición para mostrar una página dinámica, sin embargo, reacciona de distinta forma: transfiere la página a un software especial encargado de finalizar la página. Este software especial se denomina servidor de aplicaciones.
-El servidor de aplicaciones lee el código de la página, finaliza la página en función de las instrucciones del código y elimina el código de la página. El resultado es una página estática que el servidor de aplicaciones devuelve al servidor Web, que a su vez la envía al navegador solicitante. Lo único que el navegador recibe cuando llega la página es código HTML puro. A continuación se incluye una vista de este proceso:
- 
+
+El servidor de aplicaciones lee el código de la página, finaliza la página en función de las instrucciones del código y elimina el código de la página. El resultado es una página estática que el servidor de aplicaciones devuelve al servidor Web, que a su vez la envía al navegador solicitante. Lo único que el navegador recibe cuando llega la página es código HTML puro. A continuación se incluye una vista de este proceso: 
 
 1. El navegador web solicita la página dinámica. 
 2. El servidor web localiza la página y la envía al servidor de aplicaciones. 
@@ -78,14 +80,14 @@ El servidor de aplicaciones lee el código de la página, finaliza la página en
 4. El servidor de aplicaciones pasa la página terminada al servidor web. 
 5. El servidor web envía la página finalizada al navegador solicitante. 
 
-Acceso a una base de datos
+## Acceso a una base de datos
 
 Un servidor de aplicaciones le permite trabajar con recursos del lado del servidor, como las bases de datos. Por ejemplo, una página dinámica puede indicar al servidor de aplicaciones que extraiga datos de una base de datos y los inserte en el código HTML de la página.
+
 El uso de una base de datos para almacenar contenido permite separar el diseño del sitio Web del contenido que se desea mostrar a los usuarios del sitio. En lugar de escribir archivos HTML individuales para cada página, sólo se necesita escribir una página —o plantilla— para los distintos tipos de información que se desea presentar. Posteriormente, podrá cargar contenido en una base de datos y, seguidamente, hacer que el sitio Web recupere el contenido en respuesta a una solicitud del usuario. También puede actualizar la información en un único origen y, posteriormente, implantar ese cambio en todo el sitio Web sin necesidad de editar manualmente cada página. 
 
 En el siguiente ejemplo se muestra el proceso de consulta de base de datos y de devolución de los datos al navegador:
  
-
 1. El navegador web solicita la página dinámica. 
 2. El servidor web localiza la página y la envía al servidor de aplicaciones. 
 3. El servidor de aplicaciones busca instrucciones en la página. 
@@ -95,4 +97,7 @@ En el siguiente ejemplo se muestra el proceso de consulta de base de datos y de 
 7. El controlador pasa la información al servidor de aplicaciones. 
 8. El servidor de aplicaciones inserta los datos en una plantilla y luego pasa la página final al servidor web. 
 9. El servidor Web envía la página finalizada al navegador solicitante. 
+
 Puede utilizar prácticamente cualquier base de datos con su aplicación Web, siempre y cuando se haya instalado el controlador de base de datos correcto en el servidor.
+
+Con esto hemos hecho una pequeña revisión de todo lo que iremos aprendiendo juntos estas 4 semanas.
