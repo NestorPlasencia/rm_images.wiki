@@ -50,9 +50,11 @@ Con estas simples instrucciones ya hemos creado y probado un servidor, pero noso
 
 Para visualizar el template solo abre en el navegador los archivos html de la carpeta views
 
+especialidades.html
 <p align="center">
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/especialidades.PNG">
 </p>
+formularion.html
 <p align="center">
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/formulario.PNG">
 </p>
