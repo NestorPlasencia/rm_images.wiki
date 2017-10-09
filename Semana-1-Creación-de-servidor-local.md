@@ -50,10 +50,13 @@ Con estas simples instrucciones ya hemos creado y probado un servidor, pero noso
 
 Para visualizar el template solo abre en el navegador los archivos html de la carpeta views
 
+
 especialidades.html
 <p align="center">
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/especialidades.PNG">
 </p>
+
+
 formularion.html
 <p align="center">
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/formulario.PNG">
@@ -167,6 +170,7 @@ Hasta este punto hemos servido archivos estáticos al navegador, si leíste la i
 
 Ahora voy a mostrarte como agregar información a la vista desde el servidor, vamos a crear un array de datos que contenga el nombre de cada una de las especialidades de hackspace y el nombre del archivo de su imagen correspondiente.
 Copiamos y pegamos el siguiente código al inicio del archivo server.js
+
 ```javascript
 var especialidades = [	
 	{
@@ -191,7 +195,8 @@ var especialidades = [
 	},
 ];
 ```
-En la vista especialidades.js cambiaremos un poco el código con la sintaxis de swig, toda la documentación de este motor la encuentras aquí(http://node-swig.github.io/swig-templates/)
+
+En la vista especialidades.js cambiaremos un poco el código con la sintaxis de swig, toda la documentación de este motor la encuentras [aquí](http://node-swig.github.io/swig-templates/)
 
 Insertamos la sección de card dentro de un bucle
 ```html
