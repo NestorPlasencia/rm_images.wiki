@@ -112,7 +112,7 @@ Ahora solo serán de la siguiente manera
 ```html
 <link rel="stylesheet" href=" /css/bootstrap.min.css" >
 <link rel="stylesheet" href=" /css/main.css" >
-<img class="card-img-top " src="/public/img/frontend.png" alt="Card image cap">
+<img class="card-img-top " src="/img/frontend.png" alt="Card image cap">
 <script src=" /js/jquery-3.1.1.slim.min.js" ></script>
 <script src=" /js/tether.min.js" ></script>
 <script src=" /js/bootstrap.min.js"></script>
