@@ -8,5 +8,4 @@ Aquí encontraras una serie de artículos y tutoriales que te ayudaran a complet
 * [Introducción ](https://github.com/NestorPlasencia/rm_images/wiki/Semana-1---Introducci%C3%B3n) 
 * Instalación  NodeJS
 * Creación de Servidor local
-* Distribución de archivos
 * Reto 1
