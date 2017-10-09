@@ -29,20 +29,39 @@ Guardamos y luego en la terminal ejecutamos el código
 node server
 ```
 En la terminal obtendremos un mensaje de que el servidor esta escuchando en el puerto 8000. 
- 
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/escuchandoservidor.PNG">
+</p>
+  
 En el navegador escribimos en la casilla de las url la dirección 
 ```
 localhost:8000 
 ```
 Con esto visualizaremos el mensaje envido en el navegador.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/holamundo.PNG">
+</p>
+ 
 Para cancelar la ejecución del servidor utilizamos las teclas ctrl + C
 
 Con estas simples instrucciones ya hemos creado y probado un servidor, pero nosotros no queremos mostrar simples mensajes, sino páginas web, en la esta dirección podrás descargar una plantilla creada para estas semanas descárgala aquí.
 
 Para visualizar el template solo abre en el navegador los archivos html de la carpeta views
- 
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/especialidades.PNG">
+</p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/formulario.PNG">
+</p>
+  
 Agregamos las carpetas en la raíz del proyecto
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/agregartemplate.PNG">
+</p>
  
 Ahora vamos a agregar un motor de templates que permitirá renderear archivos html cuando el navegador (cliente) lo requiera.
 
@@ -69,6 +88,11 @@ Levatamos nuevamente el servidor con node server y actualizamos el navegador en 
 
 El resultado no será el mismo que se visualizó al descargar el proyecto, esto se debe a que los archivos estáticos aún no se encuentran direccionados.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/sinestaticos.PNG">
+</p>
+ 
+
 Agregamos la siguiente instrucción en el archivo server.js para direccionar los archivos estáticos
 ```javascript
 server.use(express.static(__dirname + '/public'));
@@ -92,7 +116,11 @@ Ahora solo serán de la siguiente manera
 <script src=" /js/bootstrap.min.js"></script>
 ```
 Detenemos y volvemos a correr el servidor y actualizamos el navegador y ahora ya podemos visualizar de manera correcta el template. 
- 
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/especialidades.PNG">
+</p>
+  
 Si das click en el link al formulario nos dará error, porque aún no le hemos asignado una ruta.
 
 Agregamos el siguiente código junto a la sección de rendereo anterior
@@ -121,8 +149,15 @@ Por
 ```
 Detenemos y volvemos a correr el servidor y ahora si funciona correctamente el direccionamiento.
 
- 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/formulario.PNG">
+</p>
+  
 Hasta este punto hemos servido archivos estáticos al navegador, si leíste la introducción recordaras este gráfico.
+ 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/web_estatica.jpg">
+</p>
  
 1. El navegador web solicita la página estática. 
 2. El servidor localiza la página. 
@@ -187,10 +222,17 @@ res.render('especialidades.html', {  especialidades:especialidades  });
 Detenemos y reiniciamos el servidor, luego actualizamos el navegador.
 
 Lo obtenido es una tarjeta por cada una de las especialidades con los valores indicados en la variable creada en el servidor.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/buclefor.PNG">
+</p>
  
 Con esto hemos creado una página dinámica que puede cambiar su presentación con la información que se le brinda en el servidor.
 
-
+<p align="center">
+  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/web_dinamica.jpg">
+</p>
+ 
 1. El navegador web solicita la página dinámica. 
 2. El servidor web localiza la página y la envía al servidor de aplicaciones. 
 3. El servidor de aplicaciones busca instrucciones en la página y la termina. 
