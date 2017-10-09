@@ -7,5 +7,5 @@ Aquí encontraras una serie de artículos y tutoriales que te ayudaran a complet
 ## Semana 1
 * [Introducción ](https://github.com/NestorPlasencia/rm_images/wiki/Semana-1---Introducci%C3%B3n) 
 * [Instalación NodeJS](https://github.com/NestorPlasencia/rm_images/wiki/Semana-1-Instalaci%C3%B3n-NodeJS)
-* Creación de Servidor local
+* [Creación de servidor local](https://github.com/NestorPlasencia/rm_images/wiki/Semana-1-Creaci%C3%B3n-de-servidor-local)
 * Reto 1
