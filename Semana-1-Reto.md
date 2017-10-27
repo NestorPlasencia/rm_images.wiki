@@ -59,8 +59,20 @@ Tendrás que mostrarla en el siguiente template usando swig
 		<article>	
 			<p><b>Nombres: </b> Nestor Amilcar</p>
 			<p><b>Apellidos: </b>Plasencia Prado</p>
+			<p><b>Edad: </b>26</p>
+		</article>
+
+		<article>	
+			<p><b>Nombres: </b> Brian Gustavo</p>
+			<p><b>Apellidos: </b>Britto Juro</p>
 			<p><b>Edad: </b>23</p>
 		</article>	
+
+		<article>	
+			<p><b>Nombres: </b> Luis José Antonio</p>
+			<p><b>Apellidos: </b>Díaz López</p>
+			<p><b>Edad: </b>23</p>
+		</article>		
 
 </body>
 </html>
