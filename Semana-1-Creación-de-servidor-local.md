@@ -126,7 +126,7 @@ swig.setDefaults({cache: false});
 
 Tener en cuenta que la funcioón erver.get() y server.listen() preferentemente queden en la parte inferior del codigo luego de todas las configuraciones.
 
-Ahora cambiamos el comando send por el de render y enviamos la vista especialidades.html
+Ahora cambiamos el comando send por el de render y enviamos el template especialidades.html
 
 `server.js`
 ```javascript
@@ -137,7 +137,7 @@ server.get('/',function(req,res){
 });
 ```
 
-La localización de las vistas del proyecto han sido indicadas en la configuración del template.
+La localización de los templates del proyecto han sido indicadas en la configuración del template.
 
 Levantamos nuevamente el servidor con node server y actualizamos el navegador en la dirección localhost:8000
 
@@ -156,7 +156,7 @@ Agregamos la siguiente instrucción en el archivo server.js para direccionar los
 server.use(express.static(__dirname + '/public'));
 ```
 
-En la vistas especialidades.html cambiamos el direccionamiento de los archivos eliminando public
+En el template especialidades.html cambiamos el direccionamiento de los archivos eliminando public
 
 `views/especialidades.html`
 ```html
@@ -196,7 +196,7 @@ Hasta este punto hemos servido archivos estáticos al navegador, si leíste la i
 2. El servidor localiza la página. 
 3. El servidor Web envía la página al navegador solicitante. 
 
-Ahora voy a mostrarte como agregar información a la vista desde el servidor, vamos a crear una variable llamada backend.
+Ahora voy a mostrarte como agregar información al template desde el servidor, vamos a crear una variable llamada backend.
 
 `server.js`
 ```javascript
