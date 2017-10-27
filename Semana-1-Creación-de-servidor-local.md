@@ -10,8 +10,16 @@ npm install express --save
 
 Una vez instalado creamos un archivo con el nombre server.js en la raíz del directorio.
 
-En este archivo copiamos el siguiente código
+```
+hackspace
+└─node_modules
+  package.json	
+  server.js
+```
 
+En este archivo copiamos el siguiente código que crea y corre un servidor el el puerto  de comunicacions 8000, ademas envia un mensaje al navegador cuando este realice una peticion.
+
+`server.js`
 ``` javascript
 // Creación del servidor web 
 var express =  require('express'); 
@@ -56,25 +64,44 @@ Para cancelar la ejecución del servidor utilizamos las teclas ctrl + C
 
 Con estas simples instrucciones ya hemos creado y probado un servidor, pero nosotros no queremos mostrar simples mensajes, sino páginas web, en la esta dirección podrás descargar una plantilla creada para estas semanas descárgala aquí.
 
-Para visualizar el template solo abre en el navegador los archivos html de la carpeta views
+Para visualizar el template abrimos el archivo especialidades.html
 
 ```especialidades.html```
 <p align="center">
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/especialidades.PNG">
 </p>
-
-
-```formulario.html```
-<p align="center">
-  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/formulario.PNG">
-</p>
-  
+ 
 Agregamos las carpetas en la raíz del proyecto
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/agregartemplate.PNG">
 </p>
- 
+
+
+```
+hackspace
+├─node_modules
+├─public
+│ ├─img
+│ │  algoritmos.png
+│ │  android.png
+│ │  backend.png
+│ │  electronica.jpg
+│ │  frontend.png
+│ ├─js
+│ │  bootstrap.min.js
+│ │  jquery-3.1.1.slim.min.js
+│ │  tether.min.js│ 
+│ └─css
+│	 bootstrap.min.css
+│    main.css
+└─views
+     especialidades.html
+     formulario.html	
+  server.js
+  package.json
+``` 
+
 Ahora vamos a agregar un motor de templates que permitirá renderear archivos html cuando el navegador (cliente) lo requiera.
 
 En esta ocasión utilizaremos swig, ejecutamos en la terminal.
@@ -83,10 +110,12 @@ En esta ocasión utilizaremos swig, ejecutamos en la terminal.
 npm install swig --save
 ```
 
-Ahora agregamos este motor al proyecto agregando el siguiente código en el archivo server.js
+Ahora agregamos este motor al proyecto agregando el siguiente código en el archivo server.js, esto nos permitira mostrar contenido html en el navegador, aqui tambien damos al servidor la direccion de donde se encuentran los templates (archivos html)
 
+`server.js`
 ``` javascript
 // Integracion del motor de templates swig
+...
 var swig = require('swig');
 server.engine('html',swig.renderFile);
 server.set('view engine', 'html');
@@ -96,8 +125,13 @@ swig.setDefaults({cache: false});
 
 Ahora cambiamos el comando send por el de render y enviamos la vista especialidades.html
 
+`server.js`
 ```javascript
-res.render('especialidades.html');
+...
+// Cuando exista una petición en el servidor  
+server.get('/',function(req,res){
+	res.render('especialidades.html');
+});
 ```
 
 La localización de las vistas del proyecto han sido indicadas en la configuración del template.
@@ -112,12 +146,15 @@ El resultado no será el mismo que se visualizó al descargar el proyecto, esto 
  
 Agregamos la siguiente instrucción en el archivo server.js para direccionar los archivos estáticos
 
+`server.js`
 ```javascript
+...
 server.use(express.static(__dirname + '/public'));
 ```
 
 En la vistas especialidades.html cambiamos el direccionamiento de los archivos eliminando public
 
+`views/especialidades.html`
 ```html
 <link rel="stylesheet" href="../public/css/bootstrap.min.css" >
 <link rel="stylesheet" href="../public/css/main.css" >
@@ -129,59 +166,20 @@ En la vistas especialidades.html cambiamos el direccionamiento de los archivos e
 
 Ahora solo serán de la siguiente manera
 
+`views/especialidades.html`
 ```html
-<link rel="stylesheet" href=" /css/bootstrap.min.css" >
-<link rel="stylesheet" href=" /css/main.css" >
+<link rel="stylesheet" href="/css/bootstrap.min.css" >
+<link rel="stylesheet" href="/css/main.css" >
 <img class="card-img-top " src="/img/frontend.png" alt="Card image cap">
-<script src=" /js/jquery-3.1.1.slim.min.js" ></script>
-<script src=" /js/tether.min.js" ></script>
-<script src=" /js/bootstrap.min.js"></script>
+<script src="/js/jquery-3.1.1.slim.min.js" ></script>
+<script src="/js/tether.min.js" ></script>
+<script src="/js/bootstrap.min.js"></script>
 ```
 
 Detenemos y volvemos a correr el servidor y actualizamos el navegador y ahora ya podemos visualizar de manera correcta el template. 
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/especialidades.PNG">
-</p>
-  
-Si das click en el link al formulario nos dará error, porque aún no le hemos asignado una ruta.
-
-Agregamos el siguiente código junto a la sección de rendereo anterior
-
-```javascript
-server.get('/formulario/',function(req,res){
-	res.render('formulario.html');
-});
-```
-
-Recuerda actualizar las rutas estáticas en la vista de formulario eliminando la palabra public
-```html
-<link rel="stylesheet" href="../public/css/main.css" >
-```
-Por
-
-```html
-<link rel="stylesheet" href=" /css/main.css" >
-```
-
-Y ambos archivos cambiaremos la dirección de referencia en el panel de navegación superior por el de las rutas asignadas en el archivo server.js
-
-```html
-<a class="nav-link" href="./especialidades.html">Especialidades</a> 
-<a class="nav-link" href="./formulario.html">Formulario</a>
-```
-
-Por 
-
-```html
-<a class="nav-link" href="/">Especialidades</a>
-<a class="nav-link" href="/formulario/">Formulario</a>
-```
-
-Detenemos y volvemos a correr el servidor y ahora si funciona correctamente el direccionamiento.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/formulario.PNG">
 </p>
   
 Hasta este punto hemos servido archivos estáticos al navegador, si leíste la introducción recordaras este gráfico.
@@ -194,7 +192,18 @@ Hasta este punto hemos servido archivos estáticos al navegador, si leíste la i
 2. El servidor localiza la página. 
 3. El servidor Web envía la página al navegador solicitante. 
 
-Ahora voy a mostrarte como agregar información a la vista desde el servidor, vamos a crear un array de datos que contenga el nombre de cada una de las especialidades de hackspace y el nombre del archivo de su imagen correspondiente.
+Ahora voy a mostrarte como agregar información a la vista desde el servidor, vamos a crear una variable llamada backend.
+
+`server.js`
+```javascript
+var especialidad = 'backend';
+```
+
+
+
+
+
+un array de datos que contenga el nombre de cada una de las especialidades de hackspace y el nombre del archivo de su imagen correspondiente.
 Copiamos y pegamos el siguiente código al inicio del archivo server.js
 
 ```javascript
