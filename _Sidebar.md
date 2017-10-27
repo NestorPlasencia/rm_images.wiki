@@ -8,7 +8,7 @@
 
 # Semana 2
 * [Instalación de Mongo DB](https://github.com/NestorPlasencia/rm_images/wiki/Semana-2-Instalacion-de-Mongo-DB)
-* [Esquemas y Modelos]()
-* [Almacenamiento y Consulta]()
+* [Esquemas y Modelos](https://github.com/NestorPlasencia/rm_images/wiki/Semana-2-Esquemas-y-Modelos)
+* [Almacenamiento y Consulta](https://github.com/NestorPlasencia/rm_images/wiki/Semana-2-Almacenamiento-y-Consulta)
 * [Formulario]()
 * [Reto 2]()
