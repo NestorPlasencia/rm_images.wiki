@@ -21,18 +21,20 @@ En este archivo copiamos el siguiente código que crea y corre un servidor el pu
 
 `server.js`
 ``` javascript
-// Creación del servidor web 
-var express =  require('express'); 
-var server = express();
+//Requerimiento de modulos externos
+var express =  require('express');
 
-// Se corre el servidor en el puerto 8000
-server.listen(8000, function() {
-	console.log('El servidor esta escuchando en el puerto '+ 8000)
-});
+// Creación del servidor web con express
+var server = express();
 
 // Cuando exista una petición en el servidor  
 server.get('/',function(req,res){
 	res.send('Hola mundo');
+});
+
+// Se corre el servidor en el puerto 8000
+server.listen(8000, function() {
+	console.log('El servidor esta escuchando en el puerto '+ 8000)
 });
 ```
 
@@ -110,14 +112,19 @@ Ahora agregamos este motor al proyecto agregando el siguiente código en el arch
 
 `server.js`
 ``` javascript
-// Integracion del motor de templates swig
+//Requerimiento de modulos externos
 ...
 var swig = require('swig');
+...
+// Integracion del motor de templates swig
 server.engine('html',swig.renderFile);
 server.set('view engine', 'html');
 server.set('views', __dirname + '/views');
 swig.setDefaults({cache: false});
+...
 ```
+
+Tener en cuenta que la funcioón erver.get() y server.listen() preferentemente queden en la parte inferior del codigo luego de todas las configuraciones.
 
 Ahora cambiamos el comando send por el de render y enviamos la vista especialidades.html
 
@@ -145,6 +152,7 @@ Agregamos la siguiente instrucción en el archivo server.js para direccionar los
 `server.js`
 ```javascript
 ...
+// Seteo de dirección de carpeta de archivos estaticos
 server.use(express.static(__dirname + '/public'));
 ```
 
@@ -192,6 +200,7 @@ Ahora voy a mostrarte como agregar información a la vista desde el servidor, va
 
 `server.js`
 ```javascript
+// Variables 
 var especialidad = 'Backend';
 ```
 
@@ -230,11 +239,14 @@ Pero no solo tenemos que cambiar el nombre de la especialidad, sino también la 
 
 `server.js`
 ```javascript
+// Variables 
 var especialidad = {
 		nombre: "BACKEND",
 		imagen: 'backend.png'	
 	};
 ```
+
+Es una buena practica que las variables sean declaradas inicialmente, incluso antes del requerimientos de modulos externos.
 
 Ahora no solo estamos sirviendo el nombre sino el nombre del archivo de su correspondiente imagen. Por ello alteramos el nombre de la variable con la que se identificara en el template.
 
@@ -269,6 +281,7 @@ Ahora como tenemos 5 especialidades vamos a crear un array con la información d
 
 `server.js`
 ```javascript
+// Variables 
 var especialidades = [	
 	{
 		nombre: 'FRONTEND',
