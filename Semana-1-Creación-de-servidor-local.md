@@ -89,9 +89,9 @@ hackspace
 │ ├─js
 │ │  bootstrap.min.js
 │ │  jquery-3.1.1.slim.min.js
-│ │  tether.min.js│ 
+│ │  tether.min.js 
 │ └─css
-│	 bootstrap.min.css
+│    bootstrap.min.css
 │    main.css
 └─views
      especialidades.html
