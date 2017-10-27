@@ -80,6 +80,8 @@ Y para que este modelo pueda ser utilizado en otros archivos tenemos que exporta
 module.exports = mongoose.model('speciality', specialitySchema)
 ```
 
+## Almacenando información de una petición. 
+
 Ahora vamos a crear una instancia de este modelo y así poder crear la base de datos en mongoDB.
 
 En el servidor requerimos al modelo creado luego de la integración de mongoose
@@ -105,8 +107,6 @@ Luego obtendremos estas variables enviadas en la url como parámetros.
 var nombre = req.params.nombre;
 var imagen = req.params.imagen;
 ```
-
-## Almacenando información de una petición. 
 
 Para crear la instancia y pasarle la información obtenida en la url.
 
