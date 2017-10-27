@@ -85,6 +85,10 @@ Esto levantara el servidor de mongo que por defecto corre en el puerto 27017, es
 2017-10-27T12:33:43.250-0500 I NETWORK  [thread1] waiting for connections on port 27017
 ```
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/mongod.PNG">
+</p>
+
 Sin cerrar la consola anteriot, en una nueva consola ejecutamos el comando mongo
 
 ```
@@ -105,6 +109,10 @@ Usar una base de datos
 use local
 ```
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/comandosmongo.PNG">
+</p>
+
 Para salir de la consola solo presionamos Ctrl + C
 
-Para la siguiente sección deja corriendo mongod y ubicate en la direccion del proyecto en una nueva consola.  
+Para la siguiente sección deja corriendo mongod y ubicate en la direccion del proyecto en una nueva consola.
