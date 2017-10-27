@@ -2,7 +2,7 @@
 
 ## Carlos y sus amigos
 
-Para este reto vamos utilizar todo lo aprendido en la semana 1, desde la creacion de un servidor hasta el servicio de informacion a un template.
+Para este reto vamos utilizar todo lo aprendido en la semana 1, desde la creación de un servidor hasta el servicio de información a un template.
 
 La información a mostrar es la siguiente ( Utiliza tu nombre y el de tus amigos  ): 
 
@@ -39,7 +39,7 @@ amigos = [
 ]
 ```
 
-Tendras que mostrarla en el siguiente template usando swig
+Tendrás que mostrarla en el siguiente template usando swig
 
 ```html
 <html>
