@@ -73,10 +73,6 @@ Para visualizar el template abrimos el archivo especialidades.html
  
 Agregamos las carpetas en la raíz del proyecto
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/agregartemplate.PNG">
-</p>
-
 
 ```
 hackspace
@@ -213,7 +209,7 @@ server.get('/',function(req,res){
 
 Ahora en el archivo especialidades.html identificamos el lugar del título Especialidades y la cambiamos por el nombre de la variable con la que se está enviando, en este caso es nombre, para identificar que es una variable la colocamos entre dos corchetes.
 
-Toda la documentación de swig la encuentras [aquí](http://node-swig.github.io/swig-templates/)
+Toda la documentación de swig sobre variables la encuentras [aquí](http://node-swig.github.io/swig-templates/docs/#variables)
 
 `views/especialidades.html`
 ```html
@@ -230,7 +226,7 @@ Ahora apreciamos que la palabra Especialidad ha desaparecido y en su lugar apare
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/variable.PNG">
 </p>
 
-Pero no solo tenemos que cambiar el nombre de la especialidad, sino también la imagen, es decir dos cualidades, para esto vamos a crear un objeto de javascrip que posee la siguiente sintaxis.
+Pero no solo tenemos que cambiar el nombre de la especialidad, sino también la imagen, es decir dos cualidades, para esto vamos a crear un objeto de javascript que posee la siguiente sintaxis.
 
 `server.js`
 ```javascript
@@ -308,7 +304,7 @@ server.get('/',function(req,res){
 });
 ```
 
-En el template vamos a utilizar un bucle que hará el recorrido por el array de especialidades que agregamos. 
+En el template vamos a utilizar un bucle que hará el recorrido por el array de especialidades que agregamos. La sintaxis de este recorrido la encuentras en la documentacion de [swig](http://node-swig.github.io/swig-templates/docs/#whitespace)
 
 `views/especialidades.html`
 ```html
