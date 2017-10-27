@@ -1,4 +1,4 @@
-# Instalacion de Mongo DB
+# Instalación de Mongo DB
 
 ## ¿Qué es MongoDB?
 
@@ -55,15 +55,15 @@ MongoDB viene de serie con una consola desde la que podemos ejecutar los distint
 
 Si queremos usar nuestro lenguaje de programación favorito, existen drivers para un gran número de ellos. Hay drivers oficiales para C#, Java, Node.js, PHP, Python, Ruby, C, C++, Perl o Scala. Aunque estos drivers están soportados por MongoDB, no todos están en el mismo estado de madurez. Por ejemplo el de C es una versión alpha. Si queremos utilizar un lenguaje concreto, es mejor revisar los drivers disponibles para comprobar si son adecuados para un entorno de producción.
 
-## Instalacion de MongoDB
+## Instalación de MongoDB
 
-La guia para la instalacion de mongo db en tu sistema operativo se encuentra en la siguiente documentación. Si tienes problemas para instalarlo contactate con nosotros para poder ayudarte.
+La guía para la instalación de mongo db en tu sistema operativo se encuentra en la siguiente documentación. Si tienes problemas para instalarlo contáctate con nosotros para poder ayudarte.
 
-[Documentacion e instalacion](https://docs.mongodb.com/manual/administration/install-community/)
+[Documentación e instalacion](https://docs.mongodb.com/manual/administration/install-community/)
 
 Si usas WINDOWS necesitas agregar la carpeta donde la instalaste a las variables de entorno.
 
-Este [tutorial](https://medium.com/@01luisrene/como-agregar-variables-de-entorno-s-o-windows-10-e7f38851f11f) te indica como puedes agregar las variable de entorno.
+Este [tutorial](https://medium.com/@01luisrene/como-agregar-variables-de-entorno-s-o-windows-10-e7f38851f11f) te indica cómo puedes agregar las variable de entorno.
 
 Si hiciste la instalacion por defecto esta es la carpeta que tienes que agregar.
 
@@ -89,13 +89,13 @@ Esto levantara el servidor de mongo que por defecto corre en el puerto 27017, es
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/mongod.PNG">
 </p>
 
-Sin cerrar la consola anteriot, en una nueva consola ejecutamos el comando mongo
+Sin cerrar la consola anterior, en una nueva consola ejecutamos el comando mongo
 
 ```
 mongo
 ```
 
-Con esto accedemos a la consola propia de mongo, aqui vamos a probar unos comandos.
+Con esto accedemos a la consola propia de mongo, aquí vamos a probar unos comandos.
 
 Ver las bases de datos
 
@@ -115,4 +115,4 @@ use local
 
 Para salir de la consola solo presionamos Ctrl + C
 
-Para la siguiente sección deja corriendo mongod y ubicate en la direccion del proyecto en una nueva consola.  
+Para la siguiente sección deja corriendo mongod y ubícate en la dirección del proyecto en una nueva consola.  
