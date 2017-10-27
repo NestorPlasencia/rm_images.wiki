@@ -17,7 +17,7 @@ hackspace
   server.js
 ```
 
-En este archivo copiamos el siguiente código que crea y corre un servidor el el puerto  de comunicacions 8000, ademas envia un mensaje al navegador cuando este realice una peticion.
+En este archivo copiamos el siguiente código que crea y corre un servidor el puerto  de comunicaciones 8000, además envía un mensaje al navegador cuando este realice una petición.
 
 `server.js`
 ``` javascript
@@ -60,7 +60,7 @@ Con esto visualizaremos el mensaje envido en el navegador.
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/holamundo.PNG">
 </p>
  
-Para cancelar la ejecución del servidor utilizamos las teclas ctrl + C
+Para cancelar la ejecución del servidor utilizamos las teclas Ctrl + C
 
 Con estas simples instrucciones ya hemos creado y probado un servidor, pero nosotros no queremos mostrar simples mensajes, sino páginas web, en la esta dirección podrás descargar una plantilla creada para estas semanas descárgala aquí.
 
@@ -102,7 +102,7 @@ hackspace
   package.json
 ``` 
 
-Ahora vamos a agregar un motor de templates que permitirá renderear archivos html cuando el navegador (cliente) lo requiera.
+Ahora vamos a agregar un motor de templates que permitirá servir archivos html cuando el navegador (cliente) lo requiera.
 
 En esta ocasión utilizaremos swig, ejecutamos en la terminal.
 
@@ -110,7 +110,7 @@ En esta ocasión utilizaremos swig, ejecutamos en la terminal.
 npm install swig --save
 ```
 
-Ahora agregamos este motor al proyecto agregando el siguiente código en el archivo server.js, esto nos permitira mostrar contenido html en el navegador, aqui tambien damos al servidor la direccion de donde se encuentran los templates (archivos html)
+Ahora agregamos este motor al proyecto agregando el siguiente código en el archivo server.js, esto nos permitira mostrar contenido html en el navegador, aquí también damos al servidor la dirección de donde se encuentran los templates (archivos html)
 
 `server.js`
 ``` javascript
@@ -136,7 +136,7 @@ server.get('/',function(req,res){
 
 La localización de las vistas del proyecto han sido indicadas en la configuración del template.
 
-Levatamos nuevamente el servidor con node server y actualizamos el navegador en la dirección localhost:8000
+Levantamos nuevamente el servidor con node server y actualizamos el navegador en la dirección localhost:8000
 
 El resultado no será el mismo que se visualizó al descargar el proyecto, esto se debe a que los archivos estáticos aún no se encuentran direccionados.
 
@@ -196,16 +196,82 @@ Ahora voy a mostrarte como agregar información a la vista desde el servidor, va
 
 `server.js`
 ```javascript
-var especialidad = 'backend';
+var especialidad = 'Backend';
 ```
 
+Al momento de servir la información agregamos esta variable como parte de la información.
 
 
+`server.js`
+```javascript
+...
+// Cuando exista una petición en el servidor  
+server.get('/',function(req,res){
+	res.render('especialidades.html', { nombre:especialidad }));
+});
+```
 
+Ahora en el archivo especialidades.html identificamos el lugar del título Especialidades y la cambiamos por el nombre de la variable con la que se está enviando, en este caso es nombre, para identificar que es una variable la colocamos entre dos corchetes.
 
-un array de datos que contenga el nombre de cada una de las especialidades de hackspace y el nombre del archivo de su imagen correspondiente.
-Copiamos y pegamos el siguiente código al inicio del archivo server.js
+Toda la documentación de swig la encuentras [aquí](http://node-swig.github.io/swig-templates/)
 
+`views/especialidades.html`
+```html
+<div class="card-block">
+	<h4 class="card-title">{{ nombre }}</h4>
+</div>
+```
+
+Cancelamos, volvemos a correr el servidor con node server y actualizamos el navegador.
+
+Ahora apreciamos que la palabra Especialidad ha desaparecido y en su lugar aparece el valor de la variable especialidad
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/variable.PNG">
+</p>
+
+Pero no solo tenemos que cambiar el nombre de la especialidad, sino también la imagen, es decir dos cualidades, para esto vamos a crear un objeto de javascrip que posee la siguiente sintaxis.
+
+`server.js`
+```javascript
+var especialidad = {
+		nombre: "BACKEND",
+		imagen: 'backend.png'	
+	};
+```
+
+Ahora no solo estamos sirviendo el nombre sino el nombre del archivo de su correspondiente imagen. Por ello alteramos el nombre de la variable con la que se identificara en el template.
+
+`server.js`
+```javascript
+...
+// Cuando exista una petición en el servidor  
+server.get('/',function(req,res){
+	res.render('especialidades.html', { informacion:especialidad }));
+});
+```
+
+En el template de especialidades cambiamos las variables de título y la dirección de la imagen.
+
+`views/especialidades.html`
+```html
+<img class="card-img-top " src="/img/{{informacion.imagen}}" alt="Card image cap">
+<div class="card-block">
+	<h4 class="card-title">{{ informacion.nombre }}</h4>
+</div>
+```
+
+Cancelamos, volvemos a correr el servidor con node server y actualizamos el navegador.
+
+Apreciamos que la imagen ahora también cambia con el icono correspondiente a backend.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/objeto.PNG">
+</p>
+
+Ahora como tenemos 5 especialidades vamos a crear un array con la información de ellas.
+
+`server.js`
 ```javascript
 var especialidades = [	
 	{
@@ -231,51 +297,37 @@ var especialidades = [
 ];
 ```
 
-En la vista especialidades.js cambiaremos un poco el código con la sintaxis de swig, toda la documentación de este motor la encuentras [aquí](http://node-swig.github.io/swig-templates/)
+Cambiamos el nombre de la variable a plural y colocamos categorías a la variable con la que va a ser identificada en el template.
 
-Insertamos la sección de card dentro de un bucle
+`server.js`
+```javascript
+...
+// Cuando exista una petición en el servidor  
+server.get('/',function(req,res){
+	res.render('especialidades.html', { categorias:especialidades }));
+});
+```
 
+En el template vamos a utilizar un bucle que hará el recorrido por el array de especialidades que agregamos. 
+
+`views/especialidades.html`
 ```html
-{% for especialidad in especialidades %}
-    <div class="card m-2 ">  
-    …
-    </div>
+{% for categoria in categorias %}
+	<div class="card m-2 "> 
+		<img class="card-img-top " src="/img/{{categoria.imagen}}" alt="Card image cap">
+		<div class="card-block">
+			<h4 class="card-title">{{ categoria.nombre }}</h4>
+		</div>
+		<ul class="list-group list-group-flush">
+			<li class="list-group-item">Nombre y Apellido</li>
+		</ul>
+	</div>
 {% endfor %}
 ```
 
-Cambiamos la dirección de la imagen 
+Cancelamos, volvemos a correr el servidor con node server y actualizamos el navegador.
 
-```html
-<img class="card-img-top " src="/img/frontend.png" alt="Card image cap">
-```
-
-Por 
-
-```html
-<img class="card-img-top " src="/img/{{especialidad.imagen }}" alt="Card image cap">
-```
-
-También el nombre de la especialidad
-
-```html
-<h4 class="card-title">Especialidad</h4>
-```
-
-Por
-
-```html
-<h4 class="card-title">{{ especialidad.nombre }}</h4>
-```
-
-Ahora serviremos la variable creada en el archivo server.js, en el comando render de la vista especialidades agregamos la variable y el nombre con el que será reconocido en la vista.
-
-```javascript
-res.render('especialidades.html', {  especialidades:especialidades  });
-```
-
-Detenemos y reiniciamos el servidor, luego actualizamos el navegador.
-
-Lo obtenido es una tarjeta por cada una de las especialidades con los valores indicados en la variable creada en el servidor.
+Apreciamos que ahora aparecen las tres especialidades con sus respectivos iconos.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/buclefor.PNG">
