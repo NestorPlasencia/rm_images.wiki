@@ -1,6 +1,6 @@
 # Creación de Servidor local
 
-Ahora vamos a correr un servidor de forma local en nuestros computadores utilizando el framework express.
+Continuando con las seciones en la carpeta creada en el apartado anterior, vamos a correr un servidor de forma local en nuestros computadores utilizando el framework express.
 
 Para instalar esta dependencia ejecutamos en la terminal.
 
