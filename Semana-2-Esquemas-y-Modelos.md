@@ -106,6 +106,8 @@ var nombre = req.params.nombre;
 var imagen = req.params.imagen;
 ```
 
+## Almacenando información de una petición. 
+
 Para crear la instancia y pasarle la información obtenida en la url.
 
 ```javascript
@@ -129,6 +131,7 @@ La función completa a agregar en la sección peticiones es la siguiente.
 `server.js`
 ```javascript 
 // PETICIONES
+...
 // Creacion de una instancia mediante valores en url
 server.get('/agregar/:nombre/:imagen/',function(req,res){
 	var nombre = req.params.nombre;
