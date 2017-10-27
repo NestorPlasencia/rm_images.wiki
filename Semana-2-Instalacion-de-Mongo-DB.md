@@ -115,4 +115,4 @@ use local
 
 Para salir de la consola solo presionamos Ctrl + C
 
-Para la siguiente sección deja corriendo mongod y ubicate en la direccion del proyecto en una nueva consola.
+Para la siguiente sección deja corriendo mongod y ubicate en la direccion del proyecto en una nueva consola.  
