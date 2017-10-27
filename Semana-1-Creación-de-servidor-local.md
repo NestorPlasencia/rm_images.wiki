@@ -62,7 +62,7 @@ Con esto visualizaremos el mensaje envido en el navegador.
  
 Para cancelar la ejecución del servidor utilizamos las teclas Ctrl + C
 
-Con estas simples instrucciones ya hemos creado y probado un servidor, pero nosotros no queremos mostrar simples mensajes, sino páginas web, en la esta dirección podrás descargar una plantilla creada para estas semanas descárgala aquí.
+Con estas simples instrucciones ya hemos creado y probado un servidor, pero nosotros no queremos mostrar simples mensajes, sino páginas web, podrás descargar una plantilla creada para estas semanas, descárgala aquí.
 
 Para visualizar el template abrimos el archivo especialidades.html
 
