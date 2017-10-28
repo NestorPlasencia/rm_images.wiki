@@ -14,7 +14,7 @@ Aquí encontraras una serie de artículos y tutoriales que te ayudaran a complet
 
 ## Semana 2
 * [Instalación de Mongo DB](https://github.com/NestorPlasencia/rm_images/wiki/Semana-2-Instalacion-de-Mongo-DB)
-* [Esquemas y Modelos]()
-* [Almacenamiento y Consulta]()
-* [Formulario]()
-* [Reto 2]()
+* [Esquemas y Modelos](https://github.com/NestorPlasencia/rm_images/wiki/Semana-2-Esquemas-y-Modelos)
+* [Almacenamiento y Consulta](https://github.com/NestorPlasencia/rm_images/wiki/Semana-2-Almacenamiento-y-Consulta)
+* [Formularios](https://github.com/NestorPlasencia/rm_images/wiki/Semana-2-Formularios)
+* [Reto 2](https://github.com/NestorPlasencia/rm_images/wiki/Semana-2-Reto)
