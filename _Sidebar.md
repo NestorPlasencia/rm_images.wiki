@@ -11,4 +11,4 @@
 * [Esquemas y Modelos](https://github.com/NestorPlasencia/rm_images/wiki/Semana-2-Esquemas-y-Modelos)
 * [Almacenamiento y Consulta](https://github.com/NestorPlasencia/rm_images/wiki/Semana-2-Almacenamiento-y-Consulta)
 * [Formularios](https://github.com/NestorPlasencia/rm_images/wiki/Semana-2-Formularios)
-* [Reto 2]()
+* [Reto 2](https://github.com/NestorPlasencia/rm_images/wiki/Semana-2-Reto)
