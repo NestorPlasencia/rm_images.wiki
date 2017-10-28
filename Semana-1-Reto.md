@@ -7,7 +7,7 @@ Para este reto vamos utilizar todo lo aprendido en la semana 1, desde la creaci√
 La informaci√≥n a mostrar es la siguiente ( Utiliza tu nombre y el de tus amigos  ): 
 
 ```javascript
-nombre = "Carlos y sus amigos"
+titulo = "Carlos y sus amigos"
 
 persona = {
 	nombres: "Carlos Eduardo",
