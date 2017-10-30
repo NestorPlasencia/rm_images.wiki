@@ -8,7 +8,7 @@ Para instalar esta dependencia ejecutamos en la terminal.
 npm install express --save
 ```
 
-Una vez instalado creamos un archivo con el nombre server.js en la raíz del directorio.
+Una vez instalado, creamos un archivo con el nombre server.js en la raíz del directorio.
 
 ```
 hackspace
@@ -17,20 +17,30 @@ hackspace
   server.js
 ```
 
-En este archivo copiamos el siguiente código que crea y corre un servidor el puerto  de comunicaciones 8000, además envía un mensaje al navegador cuando este realice una petición.
+En este archivo copiamos el siguiente código que crea y corre un servidor, el puerto  de comunicaciones 8000, además envía un mensaje al navegador cuando éste realice una petición.
 
 `server.js`
 ``` javascript
-//Requerimiento de modulos externos
+
+'use strict'
+
+// REQUERIMIENTO DE MODULOS
+
 var express =  require('express');
+
+//CONFIGURACIONES
 
 // Creación del servidor web con express
 var server = express();
+
+// PETICIONES
 
 // Cuando exista una petición en el servidor  
 server.get('/',function(req,res){
 	res.send('Hola mundo');
 });
+
+// INICIAR SERVIDOR
 
 // Se corre el servidor en el puerto 8000
 server.listen(8000, function() {
@@ -38,13 +48,13 @@ server.listen(8000, function() {
 });
 ```
 
-Guardamos y luego en la terminal ejecutamos el código
+Guardamos y luego ejecutamos el código en la terminal.
 
 ```
 node server
 ```
 
-En la terminal obtendremos un mensaje de que el servidor esta escuchando en el puerto 8000. 
+En la terminal obtendremos un mensaje que el servidor esta escuchando en el puerto 8000. 
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/escuchandoservidor.PNG">
@@ -108,13 +118,15 @@ En esta ocasión utilizaremos swig, ejecutamos en la terminal.
 npm install swig --save
 ```
 
-Ahora agregamos este motor al proyecto agregando el siguiente código en el archivo server.js, esto nos permitira mostrar contenido html en el navegador, aquí también damos al servidor la dirección de donde se encuentran los templates (archivos html)
+Ahora, agregamos este motor al proyecto agregando el siguiente código en el archivo server.js, esto nos permitirá mostrar contenido html en el navegador, aquí también damos al servidor la dirección de donde se encuentran los templates (archivos html)
 
 `server.js`
 ``` javascript
 //Requerimiento de modulos externos
 ...
 var swig = require('swig');
+...
+//CONFIGURACIONES
 ...
 // Integracion del motor de templates swig
 server.engine('html',swig.renderFile);
@@ -124,7 +136,7 @@ swig.setDefaults({cache: false});
 ...
 ```
 
-Tener en cuenta que la funcioón erver.get() y server.listen() preferentemente queden en la parte inferior del codigo luego de todas las configuraciones.
+Tener en cuenta que las secciones de peticiones ( función server.get() ) e iniciar servidor ( server.listen()) preferentemente queden en la parte inferior del código luego de todas las configuraciones.
 
 Ahora cambiamos el comando send por el de render y enviamos el template especialidades.html
 
@@ -151,6 +163,7 @@ Agregamos la siguiente instrucción en el archivo server.js para direccionar los
 
 `server.js`
 ```javascript
+//CONFIGURACIONES
 ...
 // Seteo de dirección de carpeta de archivos estaticos
 server.use(express.static(__dirname + '/public'));
@@ -186,7 +199,7 @@ Detenemos y volvemos a correr el servidor y actualizamos el navegador y ahora ya
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/especialidades.PNG">
 </p>
   
-Hasta este punto hemos servido archivos estáticos al navegador, si leíste la introducción recordaras este gráfico.
+Hasta este punto hemos servido archivos estáticos al navegador. Si leíste la introducción recordarás este gráfico.
  
 <p align="center">
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/web_estatica.jpg">
@@ -200,7 +213,7 @@ Ahora voy a mostrarte como agregar información al template desde el servidor, v
 
 `server.js`
 ```javascript
-// Variables 
+// VARIABLES 
 var especialidad = 'Backend';
 ```
 
@@ -216,7 +229,7 @@ server.get('/',function(req,res){
 });
 ```
 
-Ahora en el archivo especialidades.html identificamos el lugar del título Especialidades y la cambiamos por el nombre de la variable con la que se está enviando, en este caso es nombre, para identificar que es una variable la colocamos entre dos corchetes.
+Ahora en el archivo especialidades.html identificamos el lugar del título Especialidades y la cambiamos por el nombre de la variable con la que se está enviando, en este caso es nombre. Para identificar que es una variable la colocamos entre dos corchetes.
 
 Toda la documentación de swig sobre variables la encuentras [aquí](http://node-swig.github.io/swig-templates/docs/#variables)
 
@@ -235,20 +248,20 @@ Ahora apreciamos que la palabra Especialidad ha desaparecido y en su lugar apare
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/variable.PNG">
 </p>
 
-Pero no solo tenemos que cambiar el nombre de la especialidad, sino también la imagen, es decir dos cualidades, para esto vamos a crear un objeto de javascript que posee la siguiente sintaxis.
+Pero no sólo tenemos que cambiar el nombre de la especialidad sino también la imagen, es decir, dos cualidades. Para esto vamos a crear un objeto de javascript que posee la siguiente sintaxis:
 
 `server.js`
 ```javascript
-// Variables 
+// VARIABLES 
 var especialidad = {
 		nombre: "BACKEND",
 		imagen: 'backend.png'	
 	};
 ```
 
-Es una buena practica que las variables sean declaradas inicialmente, incluso antes del requerimientos de modulos externos.
+Es una buena práctica que las variables sean declaradas inicialmente, incluso antes del requerimientos de módulos externos.
 
-Ahora no solo estamos sirviendo el nombre sino el nombre del archivo de su correspondiente imagen. Por ello alteramos el nombre de la variable con la que se identificara en el template.
+Ahora no sólo estamos sirviendo el nombre sino el nombre del archivo de su correspondiente imagen. Por ello alteramos el nombre de la variable con la que se identificará en el template.
 
 `server.js`
 ```javascript
@@ -281,7 +294,7 @@ Ahora como tenemos 5 especialidades vamos a crear un array con la información d
 
 `server.js`
 ```javascript
-// Variables 
+// VARIABLES 
 var especialidades = [	
 	{
 		nombre: 'FRONTEND',
@@ -317,7 +330,7 @@ server.get('/',function(req,res){
 });
 ```
 
-En el template vamos a utilizar un bucle que hará el recorrido por el array de especialidades que agregamos. La sintaxis de este recorrido la encuentras en la documentacion de [swig](http://node-swig.github.io/swig-templates/docs/#whitespace)
+En el template vamos a utilizar un bucle que hará el recorrido por el array de especialidades que agregamos. La sintaxis de este recorrido la encuentras en la documentación de [swig](http://node-swig.github.io/swig-templates/docs/#whitespace)
 
 `views/especialidades.html`
 ```html
@@ -336,7 +349,7 @@ En el template vamos a utilizar un bucle que hará el recorrido por el array de 
 
 Cancelamos, volvemos a correr el servidor con node server y actualizamos el navegador.
 
-Apreciamos que ahora aparecen las tres especialidades con sus respectivos iconos.
+Apreciamos que ahora aparecen las tres especialidades con sus respectivos íconos.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/buclefor.PNG">
