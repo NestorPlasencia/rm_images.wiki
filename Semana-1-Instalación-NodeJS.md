@@ -69,17 +69,17 @@ Si tienes inconvenientes en tu sistema operativo para la instalación, el siguie
 
 ## Inicialializar un proyecto de Node
 
-Para crear un proyecto con Node JS necesitamos crear una carpeta que la contendrá, ejecutamos el siguiente comando en la terminal.
+Para crear un proyecto con Node JS necesitamos crear una carpeta que la contendrá. Ejecutamos el siguiente comando en la terminal.
 ```
 mkdir hackspace
 ```
-Este comando crea un directorio o carpeta con el nombre hackspace, si deseas puedes cambiar este nombre
+Este comando crea un directorio o carpeta con el nombre hackspace, si deseas puedes cambiar este nombre.
 
 Ahora ingresaremos a este directorio con el comando cd
 ```
 cd hackspace
 ```
-Una vez en situados en la carpeta ejecutamos el comando de npm init
+Una vez situados en la carpeta ejecutamos el comando de npm init
 ```
 npm init
 ```
@@ -89,7 +89,7 @@ A continuación se pedirá brindar cierta información sobre el proyecto, pueden
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/package.PNG">
 </p>
 
-Esta información creara un archivo en la carpeta de nombre package.json.
+Esta información creará un archivo en la carpeta de nombre package.json.
  
 <p align="center">
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/sublimepackage.PNG">
