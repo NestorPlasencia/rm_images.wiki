@@ -2,7 +2,7 @@
 
 ## Roles en el desarrollo de productos digitales.
 
-En la etapa de desarrollo de productos digitales para la web, tenemos dos perfiles muy comunes el frontend developer y el backend developer, para entender sus funciones y campos de desarrollo te presentamos el siguiente video.
+En la etapa de desarrollo de productos digitales para la web tenemos dos perfiles muy comunes: el frontend developer y el backend developer. Para entender sus funciones y campos de desarrollo te presentamos el siguiente video.
 
 <p align="center">
   <a href="https://www.youtube.com/watch?v=ge4h5uJN6KI&t=6m30s" target="_blank"><img src="https://img.youtube.com/vi/ge4h5uJN6KI/0.jpg"></a>
@@ -14,13 +14,13 @@ Ahora que conocemos la parte del desarrollo de un producto digital de la que est
 
 Una aplicación Web es un sitio Web que contiene páginas con contenido variable, parcialmente o en su totalidad. El contenido final de una página se determina sólo cuando el usuario solicita cierta información del servidor Web. Dado que el contenido final de la página varía de una petición a otra, este tipo de página se denomina página dinámica.
  
-Por ejemplo cada vez que abres la página de YouTube aparece una lista de videos diferentes para cada usuario, y se actualiza según el contenido que consumas. 
+Por ejemplo cada vez que abres la página de YouTube aparece una lista de videos diferentes para cada usuario y se actualiza según el contenido que consumas. 
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/youtube_recomendaciones.PNG">
 </p>
 
-Las aplicaciones Web se crean en respuesta a diversas necesidades o problemas. A continuación se describen los usos más habituales de las aplicaciones Web y se proporciona un ejemplo.
+Las aplicaciones Web se crean en respuesta a diversas necesidades o problemas. A continuación, se describen los usos más habituales de las aplicaciones Web y se proporciona un ejemplo.
 
 ## Usos comunes de las aplicaciones Web
 
@@ -52,7 +52,7 @@ Una aplicación Web evita al diseñador Web tener que actualizar continuamente e
 
 ## Funcionamiento de una aplicación Web
 
-Una aplicación Web es un conjunto de páginas Web estáticas y dinámicas. Una página Web estática es aquélla que no cambia cuando un usuario la solicita: el servidor Web envía la página al navegador Web solicitante sin modificarla. Por el contrario, el servidor modifica las páginas Web dinámicas antes de enviarlas al navegador solicitante. La naturaleza cambiante de este tipo de página es la que le da el nombre de dinámica.
+Una aplicación Web es un conjunto de páginas Web estáticas y dinámicas. Una página Web estática es aquélla que no cambia cuando un usuario la solicita: el servidor Web envía la página al navegador Web solicitante sin modificarla, por el contrario, el servidor modifica las páginas Web dinámicas antes de enviarlas al navegador solicitante. La naturaleza cambiante de este tipo de página es la que le da el nombre de dinámica.
 
 ## Procesamiento de páginas web estáticas
 
@@ -97,7 +97,7 @@ En el caso de las aplicaciones Web, algunas líneas de código no están determi
 
 Cuando un servidor Web recibe una petición para mostrar una página Web estática, el servidor la envía directamente al navegador que la solicita. Cuando el servidor Web recibe una petición para mostrar una página dinámica, sin embargo, reacciona de distinta forma: transfiere la página a un software especial encargado de finalizar la página. Este software especial se denomina servidor de aplicaciones.
 
-El servidor de aplicaciones lee el código de la página, finaliza la página en función de las instrucciones del código y elimina el código de la página. El resultado es una página estática que el servidor de aplicaciones devuelve al servidor Web, que a su vez la envía al navegador solicitante. Lo único que el navegador recibe cuando llega la página es código HTML puro. A continuación se incluye una vista de este proceso: 
+El servidor de aplicaciones lee el código de la página, finaliza la página en función de las instrucciones del código y elimina el código de la página. El resultado es una página estática que el servidor de aplicaciones devuelve al servidor Web, que a su vez la envía al navegador solicitante. Lo único que el navegador recibe cuando llega la página es código HTML puro. A continuación, se incluye una vista de este proceso: 
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/web_dinamica.jpg">
