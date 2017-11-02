@@ -8,7 +8,7 @@ El principal requisito es que tengas muchas ganas de aprender, y algunos concept
 
 Si te preguntas si necesitas comprar un Arduino para llevar este entrenamiento, la respuesta es NO, pero sí que sería ideal que tengas un Arduino para una experiencia mucho más enriquecedora.
 
-Si no tienes una tarjeta, te presento a circuits.io una web que nos permite simular proyectos basados en Arduino. Aquí podemos implementar de forma virtual muchos de los circuitos básicos, simularlos de una manera muy interactiva y finalmente podrás compartirlos con toda la comunidad.
+Si no tienes una tarjeta, te presento a [circuits.io](https://circuits.io/) una web que nos permite simular proyectos basados en Arduino. Aquí podemos implementar de forma virtual muchos de los circuitos básicos, simularlos de una manera muy interactiva y finalmente podrás compartirlos con toda la comunidad.
 
 <p style="max-width: 740px; max-height: 380px" align="center">
   <img  src="https://lh6.googleusercontent.com/IruiLQLbA3XAJRKOWN70PBCT6lH2dEVUirHcUmFHhn2r_rUZLAVlehb_Uw5OB1Fzxv314jjNyeEVozWxSAN_BWcSAeEwhTsw--xXxMuaFcTCeIbYXksVnVP_QkvgNmHTHVCUiNbw">
