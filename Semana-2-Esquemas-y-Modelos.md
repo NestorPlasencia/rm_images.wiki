@@ -4,6 +4,7 @@
 
 Mongoose es un módulo que permite conectar la base de datos mongoDB con el servidor de express, para instalarlo ejecutamos el siguiente comando en consola.
 
+`consola`
 ```
 npm install mongoose --save
 ```
@@ -11,13 +12,34 @@ npm install mongoose --save
 Integramos moongose primero requiriéndolo y luego colocando las configuraciones.
 
 `server.js`
-``` javascript
+```javascript
 // REQUERIMIENTO DE MODULOS
 ...
 var mongoose = require('mongoose');
+```
 
-//CONFIGURACIONES
+En el archoivo `server.js` vamos a crear una nueva sección para el control y configuracion de las bases de datos, esta sección la llamaremos  `CONFIGURACIONES DB`.
+
+`server.js`
+``` javascript
+// VARIABLES 
 ...
+// REQUERIMIENTO DE MODULOS
+...
+// CONFIGURACIONES
+...
+// CONFIGURACIONES DB
+...
+// PETICIONES
+...
+// INICIAR SERVIDOR
+...
+```
+
+`server.js`
+```
+// CONFIGURACIONES DB
+
 // Integración de mongoose
 mongoose.connect('mongodb://localhost/hackspace', { useMongoClient: true });
 mongoose.Promise = global.Promise;
@@ -25,6 +47,7 @@ mongoose.Promise = global.Promise;
 
 El nombre de la base de datos va definido en la función connect, en este ejemplo será 'hackspace'
 
+`especificación`
 ```
 'mongodb://localhost/hackspace'
 ```
@@ -37,6 +60,7 @@ Cada esquema se asigna a una colección en MongoDB y define la forma de los docu
 
 Primero creamos una carpeta que contendrá nuestros modelos llamada models, y dentro de esta un archivo llamado speciality.js
 
+`estructura del proyecto`
 ```
 hackspace
 └─models
@@ -59,7 +83,7 @@ En este archivo vamos a crear el esquema de una especialidad, con las siguientes
 var mongoose = require('mongoose');
 var Schema = mongoose.Schema
 
-//Definición del esquema
+// Definición del esquema
 var specialitySchema = new Schema({
 	nombre: {type: String, required: true},
 	imagen: {type: String },
@@ -75,7 +99,8 @@ Para poder utilizar nuestro esquema definido anteriormente, lo que tenemos que h
 Y para que este modelo pueda ser utilizado en otros archivos tenemos que exportarlo con module.exports.
 
 `models/speciality.js`
-```javascript   
+```javascript
+...  
 // Convertimos a modelo y exportamos
 module.exports = mongoose.model('speciality', specialitySchema)
 ```
@@ -88,8 +113,9 @@ En el servidor requerimos al modelo creado luego de la integración de mongoose
 
 `server.js`
 ```javascript  
+// CONFIGURACIONES DB
 ...
-//Requerimiento de modelo speciality
+// Requerimiento de modelo speciality
 var Speciality = require('./models/speciality'); 
 ```
 
@@ -149,30 +175,37 @@ server.get('/agregar/:nombre/:imagen/',function(req,res){
 
 Ahora corremos el servidor y en la barra de direcciones del navegador colocamos:
 
+`navegador`
 ```
 http://localhost:8000/agregar/FRONTEND/frontend.png
 ```
 
 Si todo ha salido normal nos va a dirigir a la página principal y parecerá que nada a cambiando, pero abramos una consola nueva y ejecutemos mongo
 
+## Consulta en MongoDB
+
+`consola`
 ```
 mongo
 ```
 
 Comprobar que la base de datos ha sido creada en mongo
 
+`consola`
 ```
 show dbs
 ```
 
 Aqui aparecera la nueva colección con el nombre que le asignamos de 'hackspace', le indicamos que queremos trabajar con ella.  
 
+`consola`
 ```
 use hackspace
 ```
 
 Para ver las colección ha sido creada ejecutamos show collections
 
+`consola`
 ```
 show collections
 ```
@@ -181,6 +214,7 @@ Aquí vemos que mongodb a pluralizado nuestra colección llamada speciality ha t
 
 Para ver el contenido recién añadido de la colección usamos el siguiente comando.
 
+`consola`
 ```
 db.specialities.findOne()
 ```
