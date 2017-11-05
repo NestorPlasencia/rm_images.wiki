@@ -59,7 +59,7 @@ Ejemplo
 `ejemplo.js`
 ```javascript
 ...
-var ejemplo1 = 'Esto sigue siendo un ejemplo';
+var variable2 = 'Esto sigue siendo un ejemplo';
 ```
 
 El archivo con ambas indicaciones quedaría de la siguiente forma.
@@ -67,7 +67,7 @@ El archivo con ambas indicaciones quedaría de la siguiente forma.
 `ejemplo.js`
 ```javascript
 var variable1 = "Esto es un ejemplo de código";
-var ejemplo2 = 'Esto sigue siendo un ejemplo';
+var variable2 = 'Esto sigue siendo un ejemplo';
 ```
 
 Como notaras en la representación anterior en javascript se usa el doble slash para hacer comentarios que ayudarán al entendimiento del código
