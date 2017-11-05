@@ -15,7 +15,7 @@ Agregamos el siguiente código en las peticiones, enviándole también el listad
 `server.js`
 ```javascript
 // PETICIONES
-
+...
 // Petición get del formulario
 server.get('/formulario/',function(req,res){
 	Speciality.find()
@@ -29,14 +29,22 @@ Recuerda actualizar las rutas estáticas en la vista de formulario eliminando la
 
 `views/formulario.html`
 ```html
+<link rel="stylesheet" href="../public/css/bootstrap.min.css" >
 <link rel="stylesheet" href="../public/css/main.css" >
+<script src="../public/js/jquery-3.1.1.slim.min.js" ></script>
+<script src="../public/js/tether.min.js" ></script>
+<script src="../public/js/bootstrap.min.js"></script>
 ```
 
 Por
 
 `views/formulario.html`
 ```html
-<link rel="stylesheet" href=" /css/main.css" >
+<link rel="stylesheet" href="/css/bootstrap.min.css" >
+<link rel="stylesheet" href="/css/main.css" >
+<script src="/js/jquery-3.1.1.slim.min.js" ></script>
+<script src="/js/tether.min.js" ></script>
+<script src="/js/bootstrap.min.js"></script>
 ```
 
 Y ambos archivos cambiaremos la dirección de referencia en el panel de navegación superior por el de las rutas asignadas en el archivo server.js
@@ -60,6 +68,8 @@ Detenemos y volvemos a correr el servidor y ahora si funciona correctamente el d
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/formulario.PNG">
 </p>
 
+## Añadiendo opciones a la etoiqueta select
+
 Pero al dar click en el select no nos da la elección de una especialidad, vamos a modificar el template.
 
 En la sección de option vamos a introducirlo dentro de un bucle for que hará un recorrido por las 5 categorías, además guardamos el id de la categoría en el atributo value del elemento option. 
@@ -81,6 +91,7 @@ El formulario que tenemos es para registrar usuarios; su nombre, email y una de 
 
 Para esto vamos a crear su propio esquema y modelo. En la carpeta models agregamos el archivo user.js
 
+`estructura del proyecto`
 ```
 hackspace
 └─models
@@ -90,7 +101,7 @@ hackspace
 
 Este modelo llevara el nombre de user, y a diferencia del modelo speciality es el tipo de la propiedad especialidad, que almacenara el id de una de las especialidades creadas anteriormente.
 
-Además para evitar que se repita un usuario hacemos que el correo sea único con la propiedad unique.
+Además para evitar que se repita un usuario hacemos que el correo sea único con la propiedad unique en la propiedad email.
 
 `models/user.js`
 ```javascript
@@ -118,6 +129,7 @@ Agregamos la propiedad users la cual contendrá un array, la información que va
 
 `models/speciality.js`
 ```javascript
+...
 //Definicion del esquema
 var specialitySchema = new Schema({
 	nombre: {type: String, required: true},
@@ -137,7 +149,7 @@ En el servidor vamos a requerir el nuevo modelo creado.
 
 `server.js`
 ```javascript
-// CONFIGURACIONES
+// CONFIGURACIONES DB
 ...
 //Requerimiento de modelo user
 var User = require('./models/user');
@@ -147,6 +159,7 @@ var User = require('./models/user');
 
 Body-parser es un módulo que codifica la información proveniente del cliente. Para instalarlo ejecutamos el siguiente comando en consola.
 
+`consola`
 ```
 npm install body-parser --save
 ```
@@ -302,6 +315,7 @@ Reiniciamos el servidor, vamos a la sección del formulario lo llenamos y presio
 
 Para comprobar que la información ha sido guardada vamos a hacer la consulta en la consola de mongo.
 
+`consola`
 ```
 db.users.find().pretty()
 ```
@@ -368,3 +382,5 @@ Completamos la lista con todos los instructores de hackspace y el resultado fina
 <p align="center">
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/todosfront.PNG">
 </p>
+
+ 
