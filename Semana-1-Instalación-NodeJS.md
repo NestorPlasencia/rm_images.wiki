@@ -31,9 +31,9 @@ Guárdalo con la extensión .html
 Y prueba abrirlo con un navegador como Google Chrome.
 
 
-## Sintaxis de codigo.
+## Sintaxis de código.
 
-### NOTA : Desde aquí en adelante vamos a mostrar mucho código y comandos en consola, la forma para que puedas interpretarlo, es entendiendo esta seccion, no necesitas crear nada solo interpretar para poder seguir el orden en los siguientes articulos.
+### NOTA: Desde aquí en adelante vamos a mostrar mucho código y comandos en consola, la forma para que puedas interpretarlo, es entendiendo esta sección, no necesitas crear nada solo interpretar para poder seguir el orden en los siguientes artículos.
  
 
 En la parte superior se indicará el lugar donde se aplicará el comando o la dirección del archivo donde va el código.
@@ -42,7 +42,7 @@ Ejemplo
 
 `ejemplo.js`
 ```javascript
-var variable1 = "Esto es un ejemlo de codigo";
+var variable1 = "Esto es un ejemplo de código";
 ```
 
 
@@ -50,8 +50,8 @@ Si el archivo ya contiene un contenido agregado y el código mostrado es algo qu
 
 `ejemplo.js`
 ```javascript
-...  // Representa codigo preexistente
-codigo a agregar
+...  // Representa código preexistente
+código a agregar
 ```
 
 Ejemplo
@@ -62,11 +62,11 @@ Ejemplo
 var ejemplo1 = 'Esto sigue siendo un ejemplo';
 ```
 
-El archivo con ambas indicaciones quedaria de la siguiente forma.
+El archivo con ambas indicaciones quedaría de la siguiente forma.
 
 `ejemplo.js`
 ```javascript
-var variable1 = "Esto es un ejemlo de codigo";
+var variable1 = "Esto es un ejemplo de código";
 var ejemplo2 = 'Esto sigue siendo un ejemplo';
 ```
 
@@ -83,20 +83,20 @@ También haré uso de los comentarios para segmentar archivos que necesiten tene
 ```javascript
 // PARTE I
 
-codigo parte 1
+código parte 1
 
 //PARTE II
 
-codigo parte 2
+código parte 2
 ```
 
-Si necesito agregar codigo adicional en la PARTE 1 lo detallare de la siguiente forma.
+Si necesito agregar código adicional en la PARTE 1 lo detallare de la siguiente forma.
 
 `ejemplo.js`
 ```javascript
 // PARTE I
 ...
-codigo adicional de la parte 1
+código adicional de la parte 1
 
 ```
 
@@ -106,12 +106,12 @@ De esta forma el código final quedara así.
 ```javascript
 // PARTE I
 
-codigo parte 1
-codigo adicional de la parte 1
+código parte 1
+código adicional de la parte 1
 
 //PARTE II
 
-codigo parte 2
+código parte 2
 ```
 
 
@@ -141,7 +141,7 @@ Desde aquí en adelante haremos referencia a Cmder como el uso de consola.
 
 Node es un entorno de ejecución de JavaScript del lado del servidor, está disponible en [descargas](https://nodejs.org/es/download/) para los tres principales sistemas operativos.
 
-Una vez instalado vamos a confirmar que esta disponible, para esto ejecutamos el siguiente comando dentro de la terminal.
+Una vez instalado vamos a confirmar que se encuentra disponible, para esto ejecutamos el siguiente comando dentro de la terminal.
 
 `consola`
 ```
@@ -201,7 +201,7 @@ A continuación se pedirá brindar cierta información sobre el proyecto, pueden
 
 Esta información creará un archivo en la carpeta de nombre package.json.
 
-Para terminar añade la carpeta del proyecto a sublime text.
+Para terminar añade la carpeta del proyecto a Sublime Text.
 
 La carpeta la podrás encontrar siguiendo la dirección que aparece en tu carpeta, como por ejemplo en la imagen superior 
 
@@ -210,10 +210,10 @@ La carpeta la podrás encontrar siguiendo la dirección que aparece en tu carpet
 C:\Users\Nestor\hackspace
 ```
 
-Arrastra la carpeta a sublime o ve en sublinme a File -> Open Folder y añadelo.
+Arrastra la carpeta a sublime o ve en Sublime Text a File -> Open Folder y añádelo.
  
 <p align="center">
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/sublimepackage.PNG">
 </p>
-
+|
 
