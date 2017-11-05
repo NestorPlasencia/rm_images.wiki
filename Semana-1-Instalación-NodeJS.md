@@ -46,10 +46,55 @@ Si el archivo ya contiene un contenido agregado y el código mostrado es algo qu
 
 `archivo`
 ```
-... // Representación codigo preexistente
-Codigo a agregar
+...// Representa codigo preexistente
+codigo a agregar
 ```
- 
+
+Como notaras en la representación anterior en javascript se usa el doble slash para hacer comentarios que ayudarán al entendimiento del código
+
+`archivo`
+```
+// Este es un comentario
+```
+
+También haré uso de los comentarios para segmentar archivos que necesiten tener un orden para un mejor entendimiento y evitar errores.
+
+`archivo`
+```
+// PARTE I
+
+codigo parte 1
+
+//PARTE II
+
+codigo parte 2
+```
+
+Si necesito agregar codigo adicional en la PARTE 1 lo detallare de la siguiente forma.
+
+`archivo`
+```
+// PARTE I
+...
+codigo adicional de la parte 1
+
+```
+
+De esta forma el código final quedara así.
+
+`archivo`
+```
+// PARTE I
+
+codigo parte 1
+codigo adicional de la parte 1
+
+//PARTE II
+
+codigo parte 2
+```
+
+
 ## Instalación de editor de código
 
 Ahora instalaremos un editor de código, en esta ocasión utilizaremos [Sublime Text 3](https://www.sublimetext.com/3), aquí podrás descargarlo.
