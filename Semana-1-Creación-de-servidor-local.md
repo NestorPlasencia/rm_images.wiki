@@ -286,7 +286,7 @@ Al momento de servir la información agregamos esta variable como parte de la in
 
 // Cuando exista una petición en el servidor  
 server.get('/',function(req,res){
-	res.render('especialidades.html', { nombre:especialidad }));
+	res.render('especialidades.html', { nombre:especialidad });
 });
 ```
 
@@ -333,7 +333,7 @@ Ahora no sólo estamos sirviendo el nombre sino el nombre del archivo de su corr
 
 // Cuando exista una petición en el servidor  
 server.get('/',function(req,res){
-	res.render('especialidades.html', { informacion:especialidad }));
+	res.render('especialidades.html', { informacion:especialidad });
 });
 ```
 
@@ -395,7 +395,7 @@ Cambiamos el nombre de la variable a plural y colocamos categorías a la variabl
 
 // Cuando exista una petición en el servidor  
 server.get('/',function(req,res){
-	res.render('especialidades.html', { categorias:especialidades }));
+	res.render('especialidades.html', { categorias:especialidades });
 });
 ```
 
