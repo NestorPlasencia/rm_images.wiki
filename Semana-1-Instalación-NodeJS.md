@@ -33,16 +33,10 @@ Y prueba abrirlo con un navegador como Google Chrome.
 
 ## Sintaxis de codigo.
 
-Desde aquí en adelante vamos a mostrar mucho código y comandos en consola la forma para que puedas interpretarlo.
-
-### NOTA : No necesitas crear nada solo interpretar para poder seguir el orden en los siguientes articulos.
+### NOTA : Desde aquí en adelante vamos a mostrar mucho código y comandos en consola la forma para que puedas interpretarlo, es entendiendo esta seccion, no necesitas crear nada solo interpretar para poder seguir el orden en los siguientes articulos.
+ 
 
 En la parte superior se indicará el lugar donde se aplicará el comando o la dirección del archivo donde va el código.
-
-`ubicacion de aplicación`
-```
-Codigo o comando a ser aplicado
-```
 
 Ejemplo
 
