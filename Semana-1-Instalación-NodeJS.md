@@ -35,6 +35,8 @@ Y prueba abrirlo con un navegador como Google Chrome.
 
 Desde aquí en adelante vamos a mostrar mucho código y comandos en consola la forma para que puedas interpretarlo.
 
+No necesitas crear nada solo interpretar para poder seguir el orden siguiente.
+
 En la parte superior se indicará el lugar donde se aplicará el comando o la dirección del archivo donde va el código.
 
 `ubicacion de aplicación`
@@ -42,25 +44,49 @@ En la parte superior se indicará el lugar donde se aplicará el comando o la di
 Codigo o comando a ser aplicado
 ```
 
+Ejemplo
+
+`ejemplo.js`
+```javascrip
+var variable1 = "Esto es un ejemlo de codigo";
+```
+
+
 Si el archivo ya contiene un contenido agregado y el código mostrado es algo que se tiene que agregar, haré uso de puntos consecutivos para representarlo.
 
 `archivo`
-```
-...// Representa codigo preexistente
+```javascrip
+...  // Representa codigo preexistente
 codigo a agregar
+```
+
+Ejemplo
+
+`ejemplo.js`
+```javascrip
+...
+var ejemplo1 = 'Esto sigue siendo un ejemplo';
+```
+
+El archivo con ambas indicaciones quedaria de la siguiente forma.
+
+`ejemplo.js`
+```javascrip
+var variable1 = "Esto es un ejemlo de codigo";
+var ejemplo2 = 'Esto sigue siendo un ejemplo';
 ```
 
 Como notaras en la representación anterior en javascript se usa el doble slash para hacer comentarios que ayudarán al entendimiento del código
 
-`archivo`
-```
+`ejemplo.js`
+```javascrip
 // Este es un comentario
 ```
 
 También haré uso de los comentarios para segmentar archivos que necesiten tener un orden para un mejor entendimiento y evitar errores.
 
-`archivo`
-```
+`ejemplo.js`
+```javascrip
 // PARTE I
 
 codigo parte 1
@@ -72,8 +98,8 @@ codigo parte 2
 
 Si necesito agregar codigo adicional en la PARTE 1 lo detallare de la siguiente forma.
 
-`archivo`
-```
+`ejemplo.js`
+```javascrip
 // PARTE I
 ...
 codigo adicional de la parte 1
@@ -82,8 +108,8 @@ codigo adicional de la parte 1
 
 De esta forma el código final quedara así.
 
-`archivo`
-```
+`ejemplo.js`
+```javascrip
 // PARTE I
 
 codigo parte 1
