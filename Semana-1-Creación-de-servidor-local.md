@@ -390,7 +390,6 @@ Cambiamos el nombre de la variable a plural y colocamos categorías a la variabl
 
 `server.js`
 ```javascript
-...
 // PETICIONES
 
 // Cuando exista una petición en el servidor  
