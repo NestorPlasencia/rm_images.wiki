@@ -46,7 +46,7 @@ Si el archivo ya contiene un contenido agregado y el código mostrado es algo qu
 
 `archivo`
 ```
-… // Representación codigo preexistente
+... // Representación codigo preexistente
 Codigo a agregar
 ```
  
@@ -141,4 +141,5 @@ C:\Users\Nestor\hackspace
 <p align="center">
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/sublimepackage.PNG">
 </p>
+
 
