@@ -35,7 +35,7 @@ Y prueba abrirlo con un navegador como Google Chrome.
 
 Desde aquí en adelante vamos a mostrar mucho código y comandos en consola la forma para que puedas interpretarlo.
 
-No necesitas crear nada solo interpretar para poder seguir el orden siguiente.
+### NOTA : No necesitas crear nada solo interpretar para poder seguir el orden en los siguientes articulos.
 
 En la parte superior se indicará el lugar donde se aplicará el comando o la dirección del archivo donde va el código.
 
@@ -54,7 +54,7 @@ var variable1 = "Esto es un ejemlo de codigo";
 
 Si el archivo ya contiene un contenido agregado y el código mostrado es algo que se tiene que agregar, haré uso de puntos consecutivos para representarlo.
 
-`archivo`
+`ejemplo.js`
 ```javascript
 ...  // Representa codigo preexistente
 codigo a agregar
