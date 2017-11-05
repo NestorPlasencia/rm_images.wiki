@@ -60,7 +60,7 @@ Tendrás que mostrarla en el siguiente template usando swig
 ```html
 <html>
 <head>
-	<title>	Carlos y sus amigos </title>
+	<title>Carlos y sus amigos</title>
 </head>
 <body>
 		<h1>Carlos y sus amigos</h1>
@@ -76,15 +76,6 @@ Tendrás que mostrarla en el siguiente template usando swig
 			<p><b>Apellidos: </b>Plasencia Prado</p>
 		</article>
 
-		<article>	
-			<p><b>Nombres: </b>Brian Gustavo</p>
-			<p><b>Apellidos: </b>Britto Juro</p>
-		</article>	
-
-		<article>	
-			<p><b>Nombres: </b>Luis José Antonio</p>
-			<p><b>Apellidos: </b>Díaz López</p>
-		</article>		
 
 </body>
 </html>
