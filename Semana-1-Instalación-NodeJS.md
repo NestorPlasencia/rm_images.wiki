@@ -142,6 +142,14 @@ Si tienes inconvenientes en tu sistema operativo para la instalación, el siguie
 
 ## Inicialializar un proyecto de Node
 
+
+Para entender un poco más de la forma en la que puedes usar la consola, este pequeño video te será de gran ayuda.
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=kRHjketWYdk
+" target="_blank"><img src="https://img.youtube.com/vi/kRHjketWYdk/0.jpg"></a>
+</p>
+
 Para crear un proyecto con Node JS necesitamos crear una carpeta que la contendrá. Ejecutamos el siguiente comando en la terminal.
 
 `consola`
@@ -151,14 +159,14 @@ mkdir hackspace
 
 Este comando crea un directorio o carpeta con el nombre hackspace, si deseas puedes cambiar este nombre.
 
-Ahora ingresaremos a este directorio con el comando cd
+Ahora ingresaremos a este directorio con el comando cd.
 
 `consola`
 ```
 cd hackspace
 ```
 
-Una vez situados en la carpeta ejecutamos el comando de npm init
+Una vez situados en la carpeta ejecutamos el comando de npm init.
 
 `consola`
 ```
@@ -182,7 +190,7 @@ La carpeta la podrás encontrar siguiendo la dirección que aparece en tu carpet
 C:\Users\Nestor\hackspace
 ```
 
-Arrastra la carpeta a sublime o ve en sublinme a File -> Open Folder
+Arrastra la carpeta a sublime o ve en sublinme a File -> Open Folder y añadelo.
  
 <p align="center">
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/sublimepackage.PNG">
