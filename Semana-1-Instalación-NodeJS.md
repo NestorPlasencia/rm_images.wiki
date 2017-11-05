@@ -6,17 +6,19 @@ Un editor de código es un software que permite crear y editar código en múlti
 
 Por ejemplo, copia y pega el siguiente código html en el bloc de notas.
 
+`index.html`
 ```html
 <!DOCTYPE html>
 <html>
 <head>
-	<title>Hola bloc</title>
+  <title>Hola bloc</title>
 </head>
 <body>
-	<h1>Hola soy un archivo creado con bloc de notas</h1>
+  <h1>Hola soy un archivo creado con bloc de notas</h1>
 </body>
 </html>
 ``` 
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/html_bloc.PNG">
 </p>
@@ -27,6 +29,28 @@ Guárdalo con la extensión .html
 </p>
  
 Y prueba abrirlo con un navegador como Google Chrome.
+
+
+## Sintaxis de codigo.
+
+Desde aquí en adelante vamos a mostrar mucho código y comandos en consola la forma para que puedas interpretarlo.
+
+En la parte superior se indicará el lugar donde se aplicará el comando o la dirección del archivo donde va el código.
+
+`ubicacion de aplicación`
+```
+Codigo o comando a ser aplicado
+```
+
+Si el archivo ya contiene un contenido agregado y el código mostrado es algo que se tiene que agregar, haré uso de puntos consecutivos para representarlo.
+
+`archivo`
+```
+… // Representación codigo preexistente
+Codigo a agregar
+```
+ 
+## Instalación de editor de código
 
 Ahora instalaremos un editor de código, en esta ocasión utilizaremos [Sublime Text 3](https://www.sublimetext.com/3), aquí podrás descargarlo.
 
@@ -45,12 +69,16 @@ Tanto los sistemas de distribución Linux como el sistema operativo de Apple pos
 <p align="center">
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/cmderinterfaz.PNG">
 </p>
+
+Desde aquí en adelante haremos referencia a Cmder como el uso de consola.
  
 ## Instalación de Node JS
 
 Node es un entorno de ejecución de JavaScript del lado del servidor, está disponible en [descargas](https://nodejs.org/es/download/) para los tres principales sistemas operativos.
 
 Una vez instalado vamos a confirmar que esta disponible, para esto ejecutamos el siguiente comando dentro de la terminal.
+
+`consola`
 ```
 node –v
 ```
@@ -70,19 +98,28 @@ Si tienes inconvenientes en tu sistema operativo para la instalación, el siguie
 ## Inicialializar un proyecto de Node
 
 Para crear un proyecto con Node JS necesitamos crear una carpeta que la contendrá. Ejecutamos el siguiente comando en la terminal.
+
+`consola`
 ```
 mkdir hackspace
 ```
+
 Este comando crea un directorio o carpeta con el nombre hackspace, si deseas puedes cambiar este nombre.
 
 Ahora ingresaremos a este directorio con el comando cd
+
+`consola`
 ```
 cd hackspace
 ```
+
 Una vez situados en la carpeta ejecutamos el comando de npm init
+
+`consola`
 ```
 npm init
 ```
+
 A continuación se pedirá brindar cierta información sobre el proyecto, pueden colocar lo que ustedes gusten. 
 
 <p align="center">
@@ -90,7 +127,18 @@ A continuación se pedirá brindar cierta información sobre el proyecto, pueden
 </p>
 
 Esta información creará un archivo en la carpeta de nombre package.json.
+
+Para terminar añade la carpeta del proyecto a sublime text.
+
+La carpeta la podrás encontrar siguiendo la dirección que aparece en tu carpeta, como por ejemplo en la imagen superior 
+
+`explorador de archivos`
+```
+C:\Users\Nestor\hackspace
+```
+
  
 <p align="center">
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/sublimepackage.PNG">
 </p>
+
