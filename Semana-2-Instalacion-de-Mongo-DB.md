@@ -8,6 +8,7 @@ Una de las diferencias más importantes con respecto a las bases de datos relaci
 
 Imaginemos que tenemos una colección a la que llamamos Personas. Un documento podría almacenarse de la siguiente manera:
 
+`ejemplo`
 ```javascript
 {
   Nombre: "Pedro",
@@ -29,6 +30,7 @@ Imaginemos que tenemos una colección a la que llamamos Personas. Un documento p
 
 El documento anterior es un clásico documento JSON. Tiene strings, arrays, subdocumentos y números. En la misma colección podríamos guardar un documento como este:
 
+`ejemplo`
 ```javascript
 {
   Nombre: "Luis",
@@ -45,7 +47,8 @@ Esto que es algo impensable en una base de datos relacional, es algo totalmente 
 
 MongoDB está escrito en C++, aunque las consultas se hacen pasando objetos JSON como parámetro. Es algo bastante lógico, dado que los propios documentos se almacenan en BSON. Por ejemplo:
 
-```
+`ejemplo`
+```javascript
 db.Clientes.find({Nombre:"Pedro"});
 ```
 
@@ -67,6 +70,7 @@ Este [tutorial](https://medium.com/@01luisrene/como-agregar-variables-de-entorno
 
 Si hiciste la instalacion por defecto esta es la carpeta que tienes que agregar.
 
+`Explorador de archivos`
 ```
 C:\Program Files\MongoDB\Server\3.4\bin\
 ```
@@ -75,12 +79,14 @@ C:\Program Files\MongoDB\Server\3.4\bin\
 
 Para probarlo corremos en la consola el comando mongod
 
+`consola`
 ```
 mongod
 ```
 
 Esto levantara el servidor de mongo que por defecto corre en el puerto 27017, es lo que mostrara en la consola.
 
+`respuesta de consola`
 ```
 2017-10-27T12:33:43.250-0500 I NETWORK  [thread1] waiting for connections on port 27017
 ```
@@ -91,6 +97,7 @@ Esto levantara el servidor de mongo que por defecto corre en el puerto 27017, es
 
 Sin cerrar la consola anterior, en una nueva consola ejecutamos el comando mongo
 
+`consola`
 ```
 mongo
 ```
@@ -99,12 +106,14 @@ Con esto accedemos a la consola propia de mongo, aquí vamos a probar unos coman
 
 Ver las bases de datos
 
+`consola`
 ```
 show dbs
 ```
 
 Usar una base de datos
 
+`consola`
 ```
 use local
 ```
