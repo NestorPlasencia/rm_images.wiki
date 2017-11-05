@@ -290,7 +290,7 @@ server.get('/',function(req,res){
 });
 ```
 
-Ahora en el archivo especialidades.html identificamos el lugar del título Especialidades y la cambiamos por el nombre de la variable con la que se está enviando, en este caso es nombre. Para identificar que es una variable la colocamos entre dos corchetes.
+Ahora en el archivo especialidades.html identificamos el lugar del título Especialidades y la cambiamos por el nombre de la variable con la que se está enviando, en este caso es nombre. Para identificar que es una variable la colocamos entre dos llaves.
 
 Toda la documentación de swig sobre variables la encuentras [aquí](http://node-swig.github.io/swig-templates/docs/#variables)
 
