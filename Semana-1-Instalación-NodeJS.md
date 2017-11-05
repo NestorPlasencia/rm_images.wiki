@@ -182,6 +182,7 @@ La carpeta la podrás encontrar siguiendo la dirección que aparece en tu carpet
 C:\Users\Nestor\hackspace
 ```
 
+Arrastra la carpeta a sublime o ve en sublinme a File -> Open Folder
  
 <p align="center">
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/sublimepackage.PNG">
