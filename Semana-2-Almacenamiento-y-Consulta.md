@@ -6,6 +6,20 @@ Continuando con el ejemplo anterior ahora queremos mostrar en el template de esp
 
 Primero eliminamos la sección de variables, es decir el objeto creado en la primera semana.
 
+`server.js`
+``` javascript
+// REQUERIMIENTO DE MODULOS
+...
+// CONFIGURACIONES
+...
+// CONFIGURACIONES DB
+...
+// PETICIONES
+...
+// INICIAR SERVIDOR
+...
+```
+
 En la petición de la home ('/'), hacemos la consulta a la colección Speciality.
 
 ```
@@ -29,6 +43,8 @@ server.get('/',function(req,res){
 
 Detenemos y volvemos a correr el servidor y actualizamos el navegador.
 
+## Ejecución de almacenamiento por petición
+
 Ahora solo podremos visualizar el elemento que agregamos inicialmente.
 
 <p align="center">
@@ -37,6 +53,7 @@ Ahora solo podremos visualizar el elemento que agregamos inicialmente.
 
 Hagamos otra instancia, esta vez con la especialidad de backend. Ejecutamos la siguiente dirección en el navegador.
 
+`navegador`
 ```
 http://localhost:8000/agregar/BACKEND/backend.png
 ```
@@ -49,14 +66,17 @@ Si todo sale correcto nos dirigirá a la home pero esta vez con dos especialidad
 
 Agregamos los tres faltantes para completar la colección.
 
+`navegador`
 ```
 http://localhost:8000/agregar/ELECTRONICA/electronica.png
 ```
 
+`navegador`
 ```
 http://localhost:8000/agregar/ANDROID/android.png
 ```
 
+`navegador`
 ```
 http://localhost:8000/agregar/ALGORITMOS/algoritmos.png
 ```
@@ -67,8 +87,11 @@ Ahora ya podemos visualizar nuestras 5 categorías.
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/todosdb.PNG">
 </p>
 
-En la consola de mongoDB si seguimos usando el comando findOne solo traerá uno, por ello utilizaremos el comando find() para obtener todos y el comando pretty() para una mejor visualización.
+## Consulta en MongoDB
 
+En la consola de mongoDB si seguimos usando el comando `findOne` solo traerá uno, por ello utilizaremos el comando `find()` para obtener todos y el comando `pretty()` para una mejor visualización.
+
+`consola`
 ```
 db.specialities.find().pretty()
 ```
