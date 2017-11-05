@@ -47,7 +47,7 @@ Codigo o comando a ser aplicado
 Ejemplo
 
 `ejemplo.js`
-```javascrip
+```javascript
 var variable1 = "Esto es un ejemlo de codigo";
 ```
 
@@ -55,7 +55,7 @@ var variable1 = "Esto es un ejemlo de codigo";
 Si el archivo ya contiene un contenido agregado y el código mostrado es algo que se tiene que agregar, haré uso de puntos consecutivos para representarlo.
 
 `archivo`
-```javascrip
+```javascript
 ...  // Representa codigo preexistente
 codigo a agregar
 ```
@@ -63,7 +63,7 @@ codigo a agregar
 Ejemplo
 
 `ejemplo.js`
-```javascrip
+```javascript
 ...
 var ejemplo1 = 'Esto sigue siendo un ejemplo';
 ```
@@ -71,7 +71,7 @@ var ejemplo1 = 'Esto sigue siendo un ejemplo';
 El archivo con ambas indicaciones quedaria de la siguiente forma.
 
 `ejemplo.js`
-```javascrip
+```javascript
 var variable1 = "Esto es un ejemlo de codigo";
 var ejemplo2 = 'Esto sigue siendo un ejemplo';
 ```
@@ -79,14 +79,14 @@ var ejemplo2 = 'Esto sigue siendo un ejemplo';
 Como notaras en la representación anterior en javascript se usa el doble slash para hacer comentarios que ayudarán al entendimiento del código
 
 `ejemplo.js`
-```javascrip
+```javascript
 // Este es un comentario
 ```
 
 También haré uso de los comentarios para segmentar archivos que necesiten tener un orden para un mejor entendimiento y evitar errores.
 
 `ejemplo.js`
-```javascrip
+```javascript
 // PARTE I
 
 codigo parte 1
@@ -99,7 +99,7 @@ codigo parte 2
 Si necesito agregar codigo adicional en la PARTE 1 lo detallare de la siguiente forma.
 
 `ejemplo.js`
-```javascrip
+```javascript
 // PARTE I
 ...
 codigo adicional de la parte 1
@@ -109,7 +109,7 @@ codigo adicional de la parte 1
 De esta forma el código final quedara así.
 
 `ejemplo.js`
-```javascrip
+```javascript
 // PARTE I
 
 codigo parte 1
