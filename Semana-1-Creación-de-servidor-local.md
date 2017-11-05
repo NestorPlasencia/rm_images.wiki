@@ -1,15 +1,28 @@
 # Creación de Servidor local
 
+## Enviar mensajes del servidor al navegador
+
 Continuando con las seciones en la carpeta creada en el apartado anterior, vamos a correr un servidor de forma local en nuestros computadores utilizando el framework express.
 
 Para instalar esta dependencia ejecutamos en la terminal.
 
+`consola`
 ```
 npm install express --save
 ```
 
 Una vez instalado, creamos un archivo con el nombre server.js en la raíz del directorio.
 
+Puedes usar la consola con el comando touch
+
+`consola`
+```
+touch server.js
+```
+
+Lo que veremos a continuación es la estructura que tiene el proyecto hasta el momento.
+
+`Estructura del proyecto`
 ```
 hackspace
 └─node_modules
@@ -48,8 +61,25 @@ server.listen(8000, function() {
 });
 ```
 
+Como veras nuestro archivo server.js tiene 4 partes.
+
+`server.js`
+``` javascript
+// REQUERIMIENTO DE MODULOS
+...
+// CONFIGURACIONES
+...
+// PETICIONES
+...
+// INICIAR SERVIDOR
+...
+```
+
+Se recomiendo mantener este orden para evitar errores.
+
 Guardamos y luego ejecutamos el código en la terminal.
 
+`consola`
 ```
 node server
 ```
@@ -62,6 +92,7 @@ En la terminal obtendremos un mensaje que el servidor esta escuchando en el puer
   
 En el navegador escribimos en la casilla de las url la dirección 
 
+`navegador`
 ```
 localhost:8000 
 ```
@@ -74,18 +105,22 @@ Con esto visualizaremos el mensaje envido en el navegador.
  
 Para cancelar la ejecución del servidor utilizamos las teclas Ctrl + C
 
-Con estas simples instrucciones ya hemos creado y probado un servidor, pero nosotros no queremos mostrar simples mensajes, sino páginas web, podrás descargar una plantilla creada para estas semanas, descárgala [aquí](https://github.com/NestorPlasencia/templatehackspace).
+Con estas simples instrucciones ya hemos creado y probado un servidor.
 
-Para visualizar el template abrimos el archivo especialidades.html
+## Servir Templates
 
-```especialidades.html```
+Pero nosotros no queremos mostrar simples mensajes, sino páginas web, podrás descargar una plantilla creada para estas semanas, descárgala [aquí](https://github.com/NestorPlasencia/templatehackspace).
+
+Para visualizar el template abrimos el archivo que se encunetra en la carpeta views especialidades.html
+
+`especialidades.html`
 <p align="center">
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/especialidades.PNG">
 </p>
  
-Agregamos las carpetas en la raíz del proyecto
+Agregamos las carpetas en la raíz del proyecto, solo extrae las carpetas views y public en el proyecto.
 
-
+`Estructura del proyecto`
 ```
 hackspace
 ├─node_modules
@@ -114,6 +149,7 @@ Ahora vamos a agregar un motor de templates que permitirá servir archivos html 
 
 En esta ocasión utilizaremos swig, ejecutamos en la terminal.
 
+`consola`
 ```
 npm install swig --save
 ```
@@ -122,27 +158,27 @@ Ahora, agregamos este motor al proyecto agregando el siguiente código en el arc
 
 `server.js`
 ``` javascript
-//Requerimiento de modulos externos
+// REQUERIMIENTO DE MODULOS
 ...
 var swig = require('swig');
 ...
-//CONFIGURACIONES
+// CONFIGURACIONES
 ...
 // Integracion del motor de templates swig
 server.engine('html',swig.renderFile);
 server.set('view engine', 'html');
 server.set('views', __dirname + '/views');
 swig.setDefaults({cache: false});
-...
 ```
 
-Tener en cuenta que las secciones de peticiones ( función server.get() ) e iniciar servidor ( server.listen()) preferentemente queden en la parte inferior del código luego de todas las configuraciones.
+Tener en cuenta que las partes de PETICIONES ( función server.get() ) e INICIAR SERVIDOR ( server.listen()) preferentemente queden en la parte inferior del código luego de todas las CONFIGURACIONES.
 
 Ahora cambiamos el comando send por el de render y enviamos el template especialidades.html
 
 `server.js`
 ```javascript
-...
+// PETICIONES
+
 // Cuando exista una petición en el servidor  
 server.get('/',function(req,res){
 	res.render('especialidades.html');
@@ -151,19 +187,23 @@ server.get('/',function(req,res){
 
 La localización de los templates del proyecto han sido indicadas en la configuración del template.
 
-Levantamos nuevamente el servidor con node server y actualizamos el navegador en la dirección localhost:8000
+Desde ahora cada vez se diga reiniciar el servidor asegurate que todo archivo este guardado, si el servidor esta corriendo se cancela con CTRL + C, se vuelve a ejecutar en consola `node server` y actualizar en el navegador en la dirección `localhost:8000`.
+
+Reiniciamos el servidor y actualizamos.
 
 El resultado no será el mismo que se visualizó al descargar el proyecto, esto se debe a que los archivos estáticos aún no se encuentran direccionados.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/sinestaticos.PNG">
 </p>
+
+## Archivos Estaticos
  
 Agregamos la siguiente instrucción en el archivo server.js para direccionar los archivos estáticos
 
 `server.js`
 ```javascript
-//CONFIGURACIONES
+// CONFIGURACIONES
 ...
 // Seteo de dirección de carpeta de archivos estaticos
 server.use(express.static(__dirname + '/public'));
@@ -209,11 +249,31 @@ Hasta este punto hemos servido archivos estáticos al navegador. Si leíste la i
 2. El servidor localiza la página. 
 3. El servidor Web envía la página al navegador solicitante. 
 
-Ahora voy a mostrarte como agregar información al template desde el servidor, vamos a crear una variable llamada backend.
+## Servir una variable
+
+Ahora voy a mostrarte como agregar información al template desde el servidor, vamos a crear una variable llamada especialidad.
+
+Las variables es una nueva parte o seccion que se posicionara inicialmente, incluso antes de los requerimientos.
+
+`server.js`
+``` javascript
+// VARIABLES 
+...
+// REQUERIMIENTO DE MODULOS
+...
+// CONFIGURACIONES
+...
+// PETICIONES
+...
+// INICIAR SERVIDOR
+...
+```
+
 
 `server.js`
 ```javascript
 // VARIABLES 
+
 var especialidad = 'Backend';
 ```
 
@@ -222,7 +282,8 @@ Al momento de servir la información agregamos esta variable como parte de la in
 
 `server.js`
 ```javascript
-...
+// PETICIONES
+
 // Cuando exista una petición en el servidor  
 server.get('/',function(req,res){
 	res.render('especialidades.html', { nombre:especialidad }));
@@ -248,11 +309,14 @@ Ahora apreciamos que la palabra Especialidad ha desaparecido y en su lugar apare
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/variable.PNG">
 </p>
 
+## Servir un objeto como una entidad
+
 Pero no sólo tenemos que cambiar el nombre de la especialidad sino también la imagen, es decir, dos cualidades. Para esto vamos a crear un objeto de javascript que posee la siguiente sintaxis:
 
 `server.js`
 ```javascript
-// VARIABLES 
+// VARIABLES
+
 var especialidad = {
 		nombre: "BACKEND",
 		imagen: 'backend.png'	
@@ -265,7 +329,8 @@ Ahora no sólo estamos sirviendo el nombre sino el nombre del archivo de su corr
 
 `server.js`
 ```javascript
-...
+// PETICIONES
+
 // Cuando exista una petición en el servidor  
 server.get('/',function(req,res){
 	res.render('especialidades.html', { informacion:especialidad }));
@@ -289,6 +354,8 @@ Apreciamos que la imagen ahora también cambia con el icono correspondiente a ba
 <p align="center">
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/objeto.PNG">
 </p>
+
+## Servir un array de objetos
 
 Ahora como tenemos 5 especialidades vamos a crear un array con la información de ellas.
 
@@ -324,6 +391,8 @@ Cambiamos el nombre de la variable a plural y colocamos categorías a la variabl
 `server.js`
 ```javascript
 ...
+// PETICIONES
+
 // Cuando exista una petición en el servidor  
 server.get('/',function(req,res){
 	res.render('especialidades.html', { categorias:especialidades }));
