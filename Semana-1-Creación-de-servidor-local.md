@@ -309,7 +309,7 @@ Ahora apreciamos que la palabra Especialidad ha desaparecido y en su lugar apare
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/variable.PNG">
 </p>
 
-## Servir un objeto como una entidad
+## Servir un objeto
 
 Pero no sólo tenemos que cambiar el nombre de la especialidad sino también la imagen, es decir, dos cualidades. Para esto vamos a crear un objeto de javascript que posee la siguiente sintaxis:
 
