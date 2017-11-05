@@ -135,7 +135,7 @@ Tanto los sistemas de distribución Linux como el sistema operativo de Apple pos
   <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/cmderinterfaz.PNG">
 </p>
 
-Desde aquí en adelante haremos referencia a Cmder como el uso de consola.
+### NOTA: Desde aquí en adelante haremos referencia a Cmder como el uso de consola o terminal.
  
 ## Instalación de Node JS
 
