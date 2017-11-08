@@ -106,14 +106,14 @@ Con esto accedemos a la consola propia de mongo, aquí vamos a probar unos coman
 
 Ver las bases de datos
 
-`consola`
+`consola mongo`
 ```
 show dbs
 ```
 
 Usar una base de datos
 
-`consola`
+`consola mongo`
 ```
 use local
 ```
