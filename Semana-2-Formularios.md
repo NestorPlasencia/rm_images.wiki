@@ -132,7 +132,7 @@ Agregamos la propiedad users la cual contendrá un array, la información que va
 ...
 //Definicion del esquema
 var specialitySchema = new Schema({
-	nombre: {type: String, required: true},
+	nombre: {type: String, required: true, unique:true},
 	imagen: {type: String },
 	inscritos: {type: Number, default: 0},
 	created: {type: Date, default: Date.now},
@@ -214,7 +214,7 @@ Ahora vamos a organizar esta información y guardarla en la colección creada ll
 Primero almacenamos los valores en variables.
 
 ```javascript
-var nombre = req.body.nombres;
+var nombres = req.body.nombres;
 var email = req.body.email;
 var especialidad_id = req.body.especialidad;
 ```	
@@ -222,7 +222,7 @@ var especialidad_id = req.body.especialidad;
 Creamos una nueva instancia de users.	
 
 ```javascript
-var user = new User({ nombres: nombre, email: email, especialidad: especialidad_id });
+var user = new User({ nombres: nombres, email: email, especialidad: especialidad_id });
 ```	
 
 Guardamos la información y si no hay error redirigimos a la home.
@@ -286,10 +286,10 @@ Reorganizando todo el código explicado anteriormente a continuación se muestra
 ...
 // Petición post del formulario
 server.post('/formulario/',function(req,res){
-	var nombre = req.body.nombres;
+	var nombres = req.body.nombres;
 	var email = req.body.email;
 	var especialidad_id = req.body.especialidad;
-	var user = new User({ nombres: nombre, email: email, especialidad: especialidad_id });
+	var user = new User({ nombres: nombres, email: email, especialidad: especialidad_id });
 	user.save(function(err) {
 		if( err ){
 			console.log(err);
@@ -315,7 +315,7 @@ Reiniciamos el servidor, vamos a la sección del formulario lo llenamos y presio
 
 Para comprobar que la información ha sido guardada vamos a hacer la consulta en la consola de mongo.
 
-`consola`
+`consola mongo`
 ```
 db.users.find().pretty()
 ```
@@ -325,7 +325,7 @@ db.users.find().pretty()
 </p>
 
 El nuevo usuario ha sido registrado, pero tenemos que estar seguros que ha sido listado en la especialidad. Ejecutamos una consulta en la consola de mongo.
-
+`consola mongo`
 ```
 db.specialities.find().pretty()
 ```
