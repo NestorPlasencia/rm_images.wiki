@@ -91,7 +91,7 @@ Ahora ya podemos visualizar nuestras 5 categorías.
 
 En la consola de mongoDB si seguimos usando el comando `findOne` solo traerá uno, por ello utilizaremos el comando `find()` para obtener todos y el comando `pretty()` para una mejor visualización.
 
-`consola`
+`consola mongo`
 ```
 db.specialities.find().pretty()
 ```
