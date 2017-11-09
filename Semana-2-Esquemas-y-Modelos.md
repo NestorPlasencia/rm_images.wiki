@@ -21,7 +21,7 @@ var mongoose = require('mongoose');
 En el archoivo `server.js` vamos a crear una nueva sección para el control y configuracion de las bases de datos, esta sección la llamaremos  `CONFIGURACIONES DB`.
 
 `server.js`
-``` javascript
+```javascript
 // VARIABLES 
 ...
 // REQUERIMIENTO DE MODULOS
@@ -37,7 +37,7 @@ En el archoivo `server.js` vamos a crear una nueva sección para el control y co
 ```
 
 `server.js`
-```
+```javascript
 // CONFIGURACIONES DB
 
 // Integración de mongoose
@@ -70,7 +70,7 @@ hackspace
 En este archivo vamos a crear el esquema de una especialidad, con las siguientes consideraciones:
 
 1. El título del esquema será specialitySchema (es ingles por consideraciones de buenas prácticas).
-2. Tendrá la propiedad de 'nombre' de tipo string y que sea requerido es decir si esta propiedad no es dada, la instancia no podrá ser creada.
+2. Tendrá la propiedad de 'nombre' de tipo string y que sea requerido es decir, si esta propiedad no es dada, la instancia no podrá ser creada, tambien poseera la propiedad unique que indica que no puede hacer dos especialidades con el mismo nombre
 3. Tendrá la propiedad 'imagen' de tipo string que almacena el nombre del archivo del icono correspondiente.
 4. Tendrá la propiedad de 'inscritos' de tipo numérico que almacena la cantidad de personas inscritas en esa especialidad, inicia por default con el valor 0.
 5. Tendrá la propiedad de 'created' de tipo fecha que almacena la fecha y la hora en la que la instancia ha sido creada, este valor también es almacenado por default.
@@ -85,7 +85,7 @@ var Schema = mongoose.Schema
 
 // Definición del esquema
 var specialitySchema = new Schema({
-	nombre: {type: String, required: true},
+	nombre: {type: String, required: true, unique: true},
 	imagen: {type: String },
 	inscritos: {type: Number, default: 0},
 	created: {type: Date, default: Date.now},
@@ -191,21 +191,21 @@ mongo
 
 Comprobar que la base de datos ha sido creada en mongo
 
-`consola`
+`consola mongo`
 ```
 show dbs
 ```
 
 Aqui aparecera la nueva colección con el nombre que le asignamos de 'hackspace', le indicamos que queremos trabajar con ella.  
 
-`consola`
+`consola mongo`
 ```
 use hackspace
 ```
 
 Para ver las colección ha sido creada ejecutamos show collections
 
-`consola`
+`consola mongo`
 ```
 show collections
 ```
@@ -214,7 +214,7 @@ Aquí vemos que mongodb a pluralizado nuestra colección llamada speciality ha t
 
 Para ver el contenido recién añadido de la colección usamos el siguiente comando.
 
-`consola`
+`consola mongo`
 ```
 db.specialities.findOne()
 ```
