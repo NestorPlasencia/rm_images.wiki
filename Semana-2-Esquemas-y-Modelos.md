@@ -268,4 +268,4 @@ Como se observa se ha creado la primera instancia de la colección de spesiality
 
 Los valores que le indicamos que colocara por defecto también han sido creados.
 
-Automáticamente mongo crea un Id único para esta instancia además de una versión '__v'.
+Automáticamente mongo crea un '_id' único para esta instancia además de una versión '__v'.
