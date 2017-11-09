@@ -222,6 +222,7 @@ Primero almacenamos los valores en variables.
 ...
 // Peticion post del formulario
 server.post('/formulario/',function(req,res){
+	// Regitro de informacion del formulario
 	var nombres = req.body.nombres;
 	var email = req.body.email;
 	var especialidad = req.body.especialidad;
@@ -238,13 +239,14 @@ Creamos una nueva instancia de users.
 // Peticion post del formulario
 server.post('/formulario/',function(req,res){
 	...
+	// Creacion de una nueva instancia del modelo user
 	var user = new User({ 
-	nombres: nombres, 
-	email: email, 
-	especialidad: especialidad,
-	username: username,
-	password: password
-});
+		nombres: nombres, 
+		email: email, 
+		especialidad: especialidad,
+		username: username,
+		password: password
+	});
 ```	
 
 Guardamos la información y si no hay error dirigimos a la home.
@@ -255,6 +257,7 @@ Guardamos la información y si no hay error dirigimos a la home.
 // Peticion post del formulario
 server.post('/formulario/',function(req,res){
 	...
+	// Guardar el usuario creado
 	user.save()
 	})
 });	
@@ -262,7 +265,7 @@ server.post('/formulario/',function(req,res){
 
 Pero recuerda que también tenemos que guardar este usuario en la especialidad y además aumentar el número de inscritos.
 
-Primero nos aseguramos que no exista ningun error y luego vamos a hacer una consulta a la colección de especialidades y buscamos el nombre que hemos elegido.
+Primero nos aseguramos que no exista ningun error y luego vamos a hacer una consulta a la colección de especialidades y buscamos el nombre de la especialidad que hemos elegido, dentro de la informacion brindada se encuentra el id del usuario, por ello es que esta busqueda se realiza luego de que el usuario ha sido creado.
 
 
 ```javascript
@@ -271,10 +274,13 @@ Primero nos aseguramos que no exista ningun error y luego vamos a hacer una cons
 // Peticion post del formulario
 server.post('/formulario/',function(req,res){
 	...
+	// Guardar el usuario creado
 	user.save(function(err){
+		// Aseguramiento de no errores
 		if( err ){
 			console.log(err);
 		} else {
+			// Busqueda de la especialidad elegida
 			Speciality.findOne({nombre: especialidad})
 		}		
 	})
@@ -289,12 +295,16 @@ Luego de encontrar esta especialidad agregamos a su propiedad users, los nombres
 // Peticion post del formulario
 server.post('/formulario/',function(req,res){
 	...
+	// Guardar el usuario creado
 	user.save(function(err){
+		// Aseguramiento de no errores
 		if( err ){
 			console.log(err);
 		} else {
+			// Busqueda de la especialidad elegida
 			Speciality.findOne({nombre: especialidad})
 			.then( function(especialidad) {
+				// Registro de nuevo usuario a su especialidad
 				especialidad.users.push({ 
 					nombres: user.nombres, 
 					username:user.username, 
@@ -316,13 +326,17 @@ Aumentamos en 1 el número de inscritos.
 // Peticion post del formulario
 server.post('/formulario/',function(req,res){
 	...
+	// Guardar el usuario creado
 	user.save(function(err){
+		// Aseguramiento de no errores
 		if( err ){
 			console.log(err);
 		} else {
+			// Busqueda de la especialidad elegida
 			Speciality.findOne({nombre: especialidad})
 			.then( function(especialidad) {
 				...
+				// Aumento del numero de inscritos a la especialidad
 				especialidad.inscritos++;
 			})
 		}		
@@ -334,22 +348,26 @@ server.post('/formulario/',function(req,res){
 Ahora guardamos la actualización, si no hay error recién podremos redirigir al home.
 
 ```javascript
-// PETICIONES
-...
 // Peticion post del formulario
 server.post('/formulario/',function(req,res){
 	...
+	// Guardar el usuario creado
 	user.save(function(err){
+		// Aseguramiento de no errores
 		if( err ){
 			console.log(err);
 		} else {
+			// Busqueda de la especialidad elegida
 			Speciality.findOne({nombre: especialidad})
 			.then( function(especialidad) {
 				...
+				// Guardar los cambios hechos en la especialidad
 				especialidad.save(function(err) {
+					// Aseguramiento de no errores
 					if( err ){
 						console.log(err);
 					} else {
+						// Redireccion a home
 						res.redirect('/');
 					}
 				})
@@ -367,11 +385,13 @@ Reorganizando todo el código explicado anteriormente a continuación se muestra
 ...
 // Petición post del formulario
 server.post('/formulario/',function(req,res){
+	// Regitro de informacion del formulario
 	var nombres = req.body.nombres;
 	var email = req.body.email;
 	var especialidad = req.body.especialidad;
 	var username = req.body.username;
 	var password = req.body.password;
+	// Creacion de una nueva instancia del modelo user
 	var user = new User({ 
 		nombres: nombres, 
 		email: email, 
@@ -379,22 +399,30 @@ server.post('/formulario/',function(req,res){
 		username: username,
 		password: password,
 	});
+	// Guardar el usuario creado
 	user.save(function(err) {
+		// Aseguramiento de no errores
 		if( err ){
 			console.log(err);
 		} else {
+			// Busqueda de la especialidad elegida
 			Speciality.findOne({nombre: especialidad })
 			.then( function(especialidad) {
+				// Registro de nuevo usuario a su especialidad
 				especialidad.users.push({ 
 					nombres: user.nombres, 
 					username:user.username, 
 					ref:user._id 
 				});
+				// Aumento del numero de inscritos a la especialidad
 				especialidad.inscritos++;
+				// Guardar los cambios hechos en la especialidad
 				especialidad.save(function(err) {
+					// Aseguramiento de no errores
 					if( err ){
 						console.log(err);
 					} else {
+						// Redireccion a home
 						res.redirect('/');
 					}
 				})
@@ -550,13 +578,14 @@ Y antes de almacenar la contraseña la encriptamos, este módulo encripta encrip
 
 // Petición post del formulario
 server.post('/formulario/',function(req,res){
+	// Regitro de informacion del formulario
 	...
 	var password = req.body.password;
-
+	// Encriptacion de contraseña
 	var saltRounds = 10;
 	var salt = bcrypt.genSaltSync(saltRounds);
 	var hash = bcrypt.hashSync(password,salt);
-
+	// Creacion de una nueva instancia del modelo user
 	var user = new User({ 
 		nombres: nombres, 
 		email: email, 
