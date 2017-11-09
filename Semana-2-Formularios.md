@@ -10,7 +10,9 @@ Además de servir como plantillas para nueva información, los formularios web t
 
 Si das click en el link al formulario nos dará error, porque aún no le hemos asignado una ruta.
 
-Agregamos el siguiente código en las peticiones, enviándole también el listado de especialidades.
+### Nota: El archivo fomulario ha sido actualizado puedes descargarlo [aqui](https://github.com/NestorPlasencia/templatehackspace/blob/master/views/formulario.html)
+
+Agregamos el siguiente código en las peticiones, haciendo la consulta a la base de datos y luego enviándole también el listado de especialidades.
 
 `server.js`
 ```javascript
@@ -62,13 +64,13 @@ Por
 <a class="nav-link" href="/formulario/">Formulario</a>
 ```
 
-Detenemos y volvemos a correr el servidor y ahora si funciona correctamente el direccionamiento.
+Detenemos y volvemos a correr el servidor con `node server` y ahora si funciona correctamente el direccionamiento.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/formulario.PNG">
+  <img src="https://lh5.googleusercontent.com/fyL4M-PwJ3vIsnFw-tdbJwIxGOtZMrnTA_FUGKZLKPcnGzx1O3T8LOtQEVtk34Yp4exiNWEd826cO_AjxadRVt9xjQBpcYCgQ_mX_zqGw5e6A09hd0eInogcJiAALP3BjZKmDfiq">
 </p>
 
-## Añadiendo opciones a la etoiqueta select
+## Añadiendo opciones a la etiqueta select
 
 Pero al dar click en el select no nos da la elección de una especialidad, vamos a modificar el template.
 
@@ -77,12 +79,12 @@ En la sección de option vamos a introducirlo dentro de un bucle for que hará u
 `views/formulario.html`
 ```html
 {% for categoria in categorias %}
-	<option value={{categoria.id}}>{{categoria.nombre}}</option>
+	<option value={{categoria.nombre}}>{{categoria.nombre}}</option>
 {% endfor %}
 ```
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/opciones.PNG">
+  <img src="https://lh6.googleusercontent.com/-UH8x-02D0IM6gqr5z9bkrhkOnG26GCDP4w5CrVjqu708dWpC0UAPMuN2xjnoWiQ_EFmGKkkdg-faBBjPIZn8nZWavDMiwD7zbiJ-g4LFCA14E8cekRwjte6d5p9nXep5LEH-cGY">
 </p>
 
 ## Modelo de usuario.
@@ -99,9 +101,8 @@ hackspace
     user.js
 ```
 
-Este modelo llevara el nombre de user, y a diferencia del modelo speciality es el tipo de la propiedad especialidad, que almacenara el id de una de las especialidades creadas anteriormente.
+Este modelo llevará el nombre de user, tendrá como propiedades los nombres requeridos,  email requerido y único, una especialidad, que almacena el nombre único de una de las especialidades creadas anteriormente. Añadiremos un username único y requerido, y una contraseña también requerida.
 
-Además para evitar que se repita un usuario hacemos que el correo sea único con la propiedad unique en la propiedad email.
 
 `models/user.js`
 ```javascript
@@ -115,7 +116,9 @@ var Schema = mongoose.Schema
 var userSchema = new Schema({
 	nombres: {type: String, required: true},
 	email: {type: String, required: true, unique:true },
-	especialidad: {type: Schema.Types.ObjectId, ref: 'speciality'},
+	especialidad: {type: String, required: true },
+	username: {type: String, required: true, unique:true},
+	password: {type: String, required: true},
 	created: {type: Date, default: Date.now},
 })
 
@@ -125,21 +128,23 @@ module.exports = mongoose.model('user', userSchema)
 
 Ahora vamos a modificar el esquema anterior para que las especialidades puedan almacenar cada uno de sus suscriptores.
 
-Agregamos la propiedad users la cual contendrá un array, la información que vamos a almacenar de los usuarios, son sus nombres y el id que le genera automáticamente mongoDB.
+Agregamos la propiedad users la cual contendrá un array, la información que vamos a almacenar de los usuarios que se añadan a esta entidad, tanto los nombres como sus usernames y id, son sus nombres y el id que le genera automáticamente mongoDB.
 
 `models/speciality.js`
 ```javascript
 ...
 //Definicion del esquema
 var specialitySchema = new Schema({
-	nombre: {type: String, required: true, unique:true},
+	nombre: {type: String, required: true, unique: true},
 	imagen: {type: String },
 	inscritos: {type: Number, default: 0},
 	created: {type: Date, default: Date.now},
 	users:[
 		{
 			nombres: {type: String },
+			username: {type: String},
 			ref: {type: Schema.Types.ObjectId, ref: 'user'},
+
 		}
 	]
 })
@@ -181,9 +186,9 @@ server.use(bodyParser.json());
 
 ## Almacenamiento mediante POST
 
-Cuando llenemos el formulario y presionemos el botón enviar se hará un petición del tipo post la cual enviara la información llenada al servidor.
+Cuando llenemos el formulario y presionemos el botón enviar se hará un petición del tipo post la cual enviará la información llenada al servidor.
 
-Agreguemos la siguiente petición en la sección de peticiones del servidor.
+Agreguemos la siguiente petición en la sección de peticiones del servidor, ahora la información enviada desde el formulario la capturamos con la sintaxis de `req.body`
 
 `server.js`
 ```javascript
@@ -198,84 +203,160 @@ server.post('/formulario/',function(req,res){
 Reiniciamos el servidor, vamos a la sección del formulario lo llenamos y presionamos enviar.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/formuariofill.PNG">
+  <img src="https://lh6.googleusercontent.com/vjbVOjOvjdIGUegCwQjlKJ43nRJV3lUB3KxDjPkT2N34NnbA73rCKEm8hJapdfZr1aVk5k3fZBdn1sEUY0YaJlci6IcP-WTDG7iIYcrj-brJPNk2lu6AcCtIf1k8YqTQJydk7QjZ">
 </p>
 
-El navegador se quedara pensando, pero vamos a ver qué sucede en la consola del servidor.
+El navegador se quedará pensando, pero vamos a ver qué sucede en la consola del servidor.
+
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/dataconsola.PNG">
+  <img src="https://lh5.googleusercontent.com/INvkkc9Tgx5mmKYxQM5VmkZeT68kG4fzV0cdRgExw5dOz5vhqKM80KucW1RPQpjjZrMgAJonmjqKndAJQovfOzGRBwW9lUWVvUuU8wpNis96_4GfeM_6KhiHewf_opYhks5ePVbs">
 </p>
-
-La información está llegando, pero como apreciaras en especialidad nos llega el ID de la especialidad y no el nombre.
 
 Ahora vamos a organizar esta información y guardarla en la colección creada llamada users.
 
 Primero almacenamos los valores en variables.
 
 ```javascript
-var nombres = req.body.nombres;
-var email = req.body.email;
-var especialidad_id = req.body.especialidad;
+// PETICIONES
+...
+// Peticion post del formulario
+server.post('/formulario/',function(req,res){
+	var nombres = req.body.nombres;
+	var email = req.body.email;
+	var especialidad = req.body.especialidad;
+	var username= req.body.username;
+	var password=req.body.password;
+});
 ```	
 
 Creamos una nueva instancia de users.	
 
 ```javascript
-var user = new User({ nombres: nombres, email: email, especialidad: especialidad_id });
+// PETICIONES
+...
+// Peticion post del formulario
+server.post('/formulario/',function(req,res){
+	...
+	var user = new User({ 
+	nombres: nombres, 
+	email: email, 
+	especialidad: especialidad,
+	username: username,
+	password: password
+});
 ```	
 
-Guardamos la información y si no hay error redirigimos a la home.
+Guardamos la información y si no hay error dirigimos a la home.
 
 ```javascript
-user.save(function(err) {
-	if( err ){
-		console.log(err);
-	} else {
-		res.redirect('/');
-	}
-})
+// PETICIONES
+...
+// Peticion post del formulario
+server.post('/formulario/',function(req,res){
+	...
+	user.save()
+	})
+});	
 ```
 
 Pero recuerda que también tenemos que guardar este usuario en la especialidad y además aumentar el número de inscritos.
 
-Así que primero vamos a hacer una consulta a la colección de especialidades y buscamos el id que hemos elegido.
+Primero nos aseguramos que no exista ningun error y luego vamos a hacer una consulta a la colección de especialidades y buscamos el nombre que hemos elegido.
+
 
 ```javascript
-Speciality.findOne({_id: especialidad_id })
-```
-
-Luego de encontrar esta especialidad agregamos a su propiedad users, los nombres y el id del usuario que acabamos de crear 
-
-```javascript
-.then( function(especialidad) {
-	especialidad.users.push({ nombres: user.nombres, ref:user._id });
-})
-```
-
-Aumentamos en 1 el número de inscritos.
-
-```javascript
-.then( function(especialidad) {
-	especialidad.users.push({ nombres: user.nombres, ref:user._id });
-	especialidad.inscritos++;
-})
-```
-
-Y guardamos la actualización, sino hay error recién podremos redirigir al home.
-
-```javascript
-.then( function(especialidad) {
-	especialidad.users.push({ nombres: user.nombres, ref:user._id });
-	especialidad.inscritos++;
-	especialidad.save(function(err) {
+// PETICIONES
+...
+// Peticion post del formulario
+server.post('/formulario/',function(req,res){
+	...
+	user.save(function(err){
 		if( err ){
 			console.log(err);
 		} else {
-			res.redirect('/');
-		}
+			Speciality.findOne({nombre: especialidad})
+		}		
 	})
-})
+});	
+```
+
+Luego de encontrar esta especialidad agregamos a su propiedad users, los nombres, el username y el id del usuario que acabamos de crear. 
+
+```javascript
+// PETICIONES
+...
+// Peticion post del formulario
+server.post('/formulario/',function(req,res){
+	...
+	user.save(function(err){
+		if( err ){
+			console.log(err);
+		} else {
+			Speciality.findOne({nombre: especialidad})
+			.then( function(especialidad) {
+				especialidad.users.push({ 
+					nombres: user.nombres, 
+					username:user.username, 
+					ref:user._id 
+				});
+			})
+		}		
+	})
+});	
+```
+
+
+Aumentamos en 1 el número de inscritos.
+
+
+```javascript
+// PETICIONES
+...
+// Peticion post del formulario
+server.post('/formulario/',function(req,res){
+	...
+	user.save(function(err){
+		if( err ){
+			console.log(err);
+		} else {
+			Speciality.findOne({nombre: especialidad})
+			.then( function(especialidad) {
+				...
+				especialidad.inscritos++;
+			})
+		}		
+	})
+});	
+```
+
+
+Ahora guardamos la actualización, si no hay error recién podremos redirigir al home.
+
+```javascript
+// PETICIONES
+...
+// Peticion post del formulario
+server.post('/formulario/',function(req,res){
+	...
+	user.save(function(err){
+		if( err ){
+			console.log(err);
+		} else {
+			Speciality.findOne({nombre: especialidad})
+			.then( function(especialidad) {
+				...
+				especialidad.save(function(err) {
+					if( err ){
+						console.log(err);
+					} else {
+						res.redirect('/');
+					}
+				})
+			})
+		}		
+	})
+});	
 ```
 
 Reorganizando todo el código explicado anteriormente a continuación se muestra la petición completa que tienes que agregar en el servidor.
@@ -288,15 +369,27 @@ Reorganizando todo el código explicado anteriormente a continuación se muestra
 server.post('/formulario/',function(req,res){
 	var nombres = req.body.nombres;
 	var email = req.body.email;
-	var especialidad_id = req.body.especialidad;
-	var user = new User({ nombres: nombres, email: email, especialidad: especialidad_id });
+	var especialidad = req.body.especialidad;
+	var username = req.body.username;
+	var password = req.body.password;
+	var user = new User({ 
+		nombres: nombres, 
+		email: email, 
+		especialidad: especialidad,
+		username: username,
+		password: password,
+	});
 	user.save(function(err) {
 		if( err ){
 			console.log(err);
 		} else {
-			Speciality.findOne({_id: especialidad_id })
+			Speciality.findOne({nombre: especialidad })
 			.then( function(especialidad) {
-				especialidad.users.push({ nombres: user.nombres, ref:user._id });
+				especialidad.users.push({ 
+					nombres: user.nombres, 
+					username:user.username, 
+					ref:user._id 
+				});
 				especialidad.inscritos++;
 				especialidad.save(function(err) {
 					if( err ){
@@ -311,7 +404,13 @@ server.post('/formulario/',function(req,res){
 });
 ```
 
+##  Almacenamiento de usuarios mediante formulario
+
 Reiniciamos el servidor, vamos a la sección del formulario lo llenamos y presionamos enviar.
+
+<p align="center">
+  <img src="https://lh6.googleusercontent.com/vjbVOjOvjdIGUegCwQjlKJ43nRJV3lUB3KxDjPkT2N34NnbA73rCKEm8hJapdfZr1aVk5k3fZBdn1sEUY0YaJlci6IcP-WTDG7iIYcrj-brJPNk2lu6AcCtIf1k8YqTQJydk7QjZ">
+</p>
 
 Para comprobar que la información ha sido guardada vamos a hacer la consulta en la consola de mongo.
 
@@ -320,27 +419,31 @@ Para comprobar que la información ha sido guardada vamos a hacer la consulta en
 db.users.find().pretty()
 ```
 
+
 <p align="center">
-  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/datauser.PNG">
+  <img src="https://lh6.googleusercontent.com/lsWPUxZs6LNB8WYHyeJ82hYdOJeJXaqZsyFZNQp60xYgzGbHUqjo7bjRzd-85gI52X0VW7HntNRliB-h6ku2n7ShRH55DNra_O_TgqxKInu3Vl61ocp8ucs2RmO9B6Alp_yq1f46">
 </p>
 
 El nuevo usuario ha sido registrado, pero tenemos que estar seguros que ha sido listado en la especialidad. Ejecutamos una consulta en la consola de mongo.
+
 `consola mongo`
 ```
 db.specialities.find().pretty()
 ```
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/dataspeciality.PNG">
+  <img src="https://lh3.googleusercontent.com/BOfmnsFlQcEs7JmdrCRAMOz6X472KcPG3_Q2HEYyIIovXNKSjdxyH-wHUOAR2of1kthk8lghf_i43EpCN5VKBuBKrotRBIT0KwqS1_r5Gk8U_GONaLE4fqFoH1Rg32ZoD4GnTlZ3">
 </p>
 
 El usuario ha sido listado en la categoría elegida y el número de inscritos se ha incrementado.
 
-Finalmente para visualizar los nombres de los inscritos en cada categoría cambiamos el template especialidades con un bucle for.
+Finalmente para visualizar los nombres de los inscritos en cada categoría cambiamos el template especialidades con un bucle for. Y para apreciar el número de inscritos agreguemos esta información en el template
+
 
 `views/especialidades.html`
 ```html
 <ul class="list-group list-group-flush">
+<li class="list-group-item">Inscritos: {{categoria.inscritos}}</li>
 	{% for user in categoria.users %}
 		<li class="list-group-item">{{user.nombres}}</li>
 	{% endfor %}
@@ -349,38 +452,136 @@ Finalmente para visualizar los nombres de los inscritos en cada categoría cambi
 
 Reiniciamos el servidor y al actualizar observamos que ahora aparece el usuario en la categoría indicada.
 
+
 <p align="center">
-  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/userfirst.PNG">
+  <img src="https://lh4.googleusercontent.com/rA6vtD3MfsuQUxVaHk_Cyl4b0i7lrKZwhtui0akN221yRD_OEZjJ6OYmFgzLPIxsepblk_2HaHHvlQ8-8EI2oK1mU9nJZM5XhpMtANinZR0TSBkhs503XM6u9LTWbeb0PlvfWzCJ">
 </p>
 
 Llenemos nuevamente el formulario.
 
+
 <p align="center">
-  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/formulariofillcarlos.PNG">
+  <img src="hhttps://lh5.googleusercontent.com/cimFIp15uEOfwbtbbq0VYMO0EiEJsdEFm-oI4-jEobjr2eKSuXKxYFEjTGefvH4Ko17xIt10K1jBDOkRH_LZgqKuthO6YprTLnNlF1dSXBvFayyZZWYS8o-sOkevZJHHPEYB8h_A">
 </p>
 
 Al presionar enviar automáticamente aparece en el listado.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/usersecond.PNG">
+  <img src="https://lh5.googleusercontent.com/skMQMIOztVqXLh2BuH9REwKY-jNqA0mK5rpypd8xAU47nCpTMHXRgKBi8Sd-OGK4hnhCNORHGCEaZmIZis-bhcrlzLkpF1CrYPuTGEoil-gKAGph5A_1OGrf4-gDgF30uMIDrrH0">
 </p>
 
-Para apreciar el número de inscritos agreguemos esta información en el template
+# Encriptación de contraseñas
 
-`views/especialidades.html`
-```html
-<ul class="list-group list-group-flush">
-	<li class="list-group-item">Inscritos: {{categoria.inscritos}}</li>
-	{% for user in categoria.users %}
-		<li class="list-group-item">{{user.nombres}}</li>
-	{% endfor %}
-</ul>
+Un aspecto importante cuando se tiene usuarios es la seguridad, como habrás visto en nuestra base de datos se está almacenando las contraseñas, si esta base de datos llega a ser hackeada el acceso a estas contraseñas sería muy fácil.
+
+Tenemos que eliminar estos usuarios, para ello vamos a la consola de mongo, y no aseguramos que estemos usando la base de datos hackspace
+
+`consola mongo`
+```
+use hackspace
 ```
 
-Completamos la lista con todos los instructores de hackspace y el resultado final será el siguiente.
+Eliminamos la colección de usuarios
+
+`consola mongo`
+```
+db.users.drop()
+```
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/todosfront.PNG">
+  <img src="https://lh5.googleusercontent.com/tRWZ0a3T09yv5D4fcndIJQfIjhBBafuB0RaEaFcMUjvxHn1B806CrTp14jnhzBGQydjSo1fUW7uv-JLKW5KTTISGfy1f3k7-bz7sJ19pgDhu7SNvQizb0g8FLHveX_BAxP2nI3H5">
 </p>
 
- 
+Pero estos usuarios aún siguen registrados en backend, con el siguiente comando los buscamos.
+
+`consola mongo`
+```
+db.specialities.find({nombre:"BACKEND"})
+```
+
+<p align="center">
+  <img src="https://lh5.googleusercontent.com/XaRwfD1l3avLPK3_-yvh5jdV6jH-GDSJwhSMz22dqJFvGwxa-EFBML0ozPjvJs-G5QvDYmgCs1t4aeWwAzbjmIGk7o50aFjh7fnujqSFVrbLesjaM3jCxAkXuvcJ4lGBgW4e2rzf">
+</p>
+
+Así que vamos a eliminarlos y dejar el número de inscritos en 0, utilizamos la función  update()
+
+`consola mongo`
+```
+db.specialities.update({nombre:"BACKEND"},{$set:{users:[],inscritos:0}})
+```
+
+Volvemos a consultar y observamos que ya no hay usuarios en la categoría backend.
+
+
+<p align="center">
+  <img src="https://lh5.googleusercontent.com/idT9g5Rou5o3hZVaWIBAgquQJeJycqlMfs8sWILTe2R9Qz3ZABjNfAeP0zbvmcuVhzGBw1O1wQzY-siriiZKfGE2DmfCBrAy8i-nfyyC5lJubhmPY4jmMcArYrqswwPTg9a86jJn">
+</p>
+
+Reiniciamos el servidor con `node server` y actualizamos el navegador, y confirmamos que no hay usuarios.
+
+<p align="center">
+  <img src="https://lh6.googleusercontent.com/QhEOraCKHfBdv9DRV7rej7a-UmzgZgrNBY32JDXO4E-HvaFS0P1eYzUqRiGghvpr7AX1-EnW1SQMltZmHKcNQU55D2QrTngMGAcJfNqS7CqV1DFp93tlwylv8U76lY3CbazG3BsC">
+</p>
+
+Para que estas contraseñas sean seguras tenemos almacenarlas  encriptadas.
+
+Primero instalamos el módulo bcrypt.
+
+`consola`
+```
+npm install bcrypt --save
+```
+
+Requerimos al módulo en el servidor
+
+`server.js`
+```javascript
+// REQUERIMIENTO DE MODULOS
+...
+var bcrypt = require('bcrypt');
+```
+
+Y antes de almacenar la contraseña la encriptamos, este módulo encripta encripta la contraseña combinandola con una información aleatoria, el número 10 indica el número de veces que pasará pasar por un algoritmo, en este caso 10. Al crear el usuario ya no almacenamos la contraseña sino el hash creado luego de la encriptación.
+
+
+`server.js`
+```javascript
+// PETICIONES
+
+// Petición post del formulario
+server.post('/formulario/',function(req,res){
+	...
+	var password = req.body.password;
+
+	var saltRounds = 10;
+	var salt = bcrypt.genSaltSync(saltRounds);
+	var hash = bcrypt.hashSync(password,salt);
+
+	var user = new User({ 
+		nombres: nombres, 
+		email: email, 
+		especialidad: especialidad,
+		username: username,
+		password: hash,
+	});
+	...
+)};
+```
+	
+Llenamos nuevamente el formulario y Enviamos
+
+<p align="center">
+  <img src="https://lh6.googleusercontent.com/vjbVOjOvjdIGUegCwQjlKJ43nRJV3lUB3KxDjPkT2N34NnbA73rCKEm8hJapdfZr1aVk5k3fZBdn1sEUY0YaJlci6IcP-WTDG7iIYcrj-brJPNk2lu6AcCtIf1k8YqTQJydk7QjZ">
+</p>
+
+Al consultar nuevamente en la base de datos, observamos que la contraseña ha sido almacenada totalmente encriptada.
+
+`consola mongo`
+```
+db.users.find().pretty()
+
+```
+
+<p align="center">
+  <img src="https://lh4.googleusercontent.com/1nUdniZ9IzJ0E2OmdTO3eP6CvrKNPyyVqdvlGghtoekVxhGmvsr7u16mEA9mck7Ui_61oAJM1iCjj3M7cKRU15Y_6gawddiZGLCiK9qzmetm49m2JPNRtRyLSLnRrK9GYEhVaXqr">
+</p>
