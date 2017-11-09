@@ -1,29 +1,13 @@
-# Esquemas y modelos.
+# Almacenamiento y Consulta
 
-## Instalación de mongoose
+## Consulta a una colección
 
-Mongoose es un módulo que permite conectar la base de datos mongoDB con el servidor de express, para instalarlo ejecutamos el siguiente comando en consola.
+Continuando con el ejemplo anterior ahora queremos mostrar en el template de especialidades ya no la información de una variable, sino la información que ahora estamos almacenado en nuestra base de datos.
 
-`consola`
-```
-npm install mongoose --save
-```
-
-Integramos moongose primero requiriéndolo y luego colocando las configuraciones.
-
-`server.js`
-```javascript
-// REQUERIMIENTO DE MODULOS
-...
-var mongoose = require('mongoose');
-```
-
-En el archoivo `server.js` vamos a crear una nueva sección para el control y configuracion de las bases de datos, esta sección la llamaremos  `CONFIGURACIONES DB`.
+Primero eliminamos la sección de variables, es decir el objeto creado en la primera semana.
 
 `server.js`
 ``` javascript
-// VARIABLES 
-...
 // REQUERIMIENTO DE MODULOS
 ...
 // CONFIGURACIONES
@@ -36,195 +20,196 @@ En el archoivo `server.js` vamos a crear una nueva sección para el control y co
 ...
 ```
 
-`server.js`
-```
-// CONFIGURACIONES DB
+En la petición de la home ('/'), hacemos la consulta a la colección Speciality.
 
-// Integración de mongoose
-mongoose.connect('mongodb://localhost/hackspace', { useMongoClient: true });
-mongoose.Promise = global.Promise;
+```
+Speciality.find()
 ```
 
-El nombre de la base de datos va definido en la función connect, en este ejemplo será 'hackspace'
-
-`especificación`
-```
-'mongodb://localhost/hackspace'
-```
-
-## Creación de Modelos y Esquemas
-
-Todo en mongoose inicia con un esquema, aquí es donde definimos la forma de la entidad y las propiedades dentro de esta.  
-
-Cada esquema se asigna a una colección en MongoDB y define la forma de los documentos dentro de esa colección. 
-
-Primero creamos una carpeta que contendrá nuestros modelos llamada models, y dentro de esta un archivo llamado speciality.js
-
-`estructura del proyecto`
-```
-hackspace
-└─models
-    speciality.js
-```
-
-En este archivo vamos a crear el esquema de una especialidad, con las siguientes consideraciones:
-
-1. El título del esquema será specialitySchema (es ingles por consideraciones de buenas prácticas).
-2. Tendrá la propiedad de 'nombre' de tipo string y que sea requerido es decir, si esta propiedad no es dada, la instancia no podrá ser creada, tambien poseera la propiedad unique que indica que no puede hacer dos especialidades con el mismo nombre
-3. Tendrá la propiedad 'imagen' de tipo string que almacena el nombre del archivo del icono correspondiente.
-4. Tendrá la propiedad de 'inscritos' de tipo numérico que almacena la cantidad de personas inscritas en esa especialidad, inicia por default con el valor 0.
-5. Tendrá la propiedad de 'created' de tipo fecha que almacena la fecha y la hora en la que la instancia ha sido creada, este valor también es almacenado por default.
-
-`models/speciality.js`
-```javascript
-'use strict'
-
-// Requerimiento de mongoose
-var mongoose = require('mongoose');
-var Schema = mongoose.Schema
-
-// Definición del esquema
-var specialitySchema = new Schema({
-	nombre: {type: String, required: true, unique: true},
-	imagen: {type: String },
-	inscritos: {type: Number, default: 0},
-	created: {type: Date, default: Date.now},
-})
-```
-
-Cómo información general los tipos de esquemas permitidos son: Number, string, Date, Boolean, Mixed, Buffer, ObjectId, Array.
-
-Para poder utilizar nuestro esquema definido anteriormente, lo que tenemos que hacer es convertirlo a un modelo donde lo podamos trabajar dentro de mongoDB, esto lo logramos con la función mongoose.model(), aquí le especificamos el nombre con el que este modelo será guardado como colección, es este caso 'speciality'.
-
-Y para que este modelo pueda ser utilizado en otros archivos tenemos que exportarlo con module.exports.
-
-`models/speciality.js`
-```javascript
-...  
-// Convertimos a modelo y exportamos
-module.exports = mongoose.model('speciality', specialitySchema)
-```
-
-## Almacenando información de una petición. 
-
-Ahora vamos a crear una instancia de este modelo y así poder crear la base de datos en mongoDB.
-
-En el servidor requerimos al modelo creado luego de la integración de mongoose
+Luego que la información ha sido obtenida, le damos el nombre de especialidades y servimos la información con res.render
 
 `server.js`
-```javascript  
-// CONFIGURACIONES DB
-...
-// Requerimiento de modelo speciality
-var Speciality = require('./models/speciality'); 
+```javascript
+// PETICIONES
+
+// Cuando exista una petición en el servidor  
+server.get('/',function(req,res){
+	// Consulta al modelo Speciality en la base de datos.
+	Speciality.find()
+	.then( function(especialidades) {
+		res.render('especialidades.html', {  categorias:especialidades  });
+	})
+});
 ```
 
-En la sección de peticiones agregamos una ruta que nos permitirá pasar los parámetros de nombre y de nombre de la imagen desde la url.
+La funcion `.then` es conocida como promesa, es decir que el codigo interno a esta no se ejecutara hasta que haya obtenido toda la información de la base de datos.
+
+Detenemos y volvemos a correr el servidor con `node server` y actualizamos el navegador.
+
+Ahora solo podremos visualizar el elemento que agregamos inicialmente.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/frontdb.PNG">
+</p>
+
+Hagamos otra instancia, esta vez con la especialidad de backend. Ejecutamos la siguiente dirección en el navegador.
+
+`navegador`
+```
+http://localhost:8000/agregar/BACKEND/backend.png
+```
+
+Si todo sale correcto nos dirigirá a la home pero esta vez con dos especialidades. 
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/frontybackdb.PNG">
+</p>
+
+Creamos una tercera especialidad.
+
+`navegador`
+```
+http://localhost:8000/agregar/ELECTRONICA/electronica.png
+```
+
+
+## Almacenando información mediante consultas.
+
+En la sección de peticiones agregamos una ruta que nos permitirá pasar los parámetros de nombre y de nombre de la imagen desde una consulta en la url.
 
 Esta url posee la siguiente sintaxis:
 
-```javascript
-/agregar/:nombre/:imagen/
 ```
-
-Luego obtendremos estas variables enviadas en la url como parámetros.
-
-```javascript
-var nombre = req.params.nombre;
-var imagen = req.params.imagen;
+/query/?nombre=Nombre&imagen=imagen
 ```
-
-Para crear la instancia y pasarle la información obtenida en la url.
-
-```javascript
-var speciality = new Speciality({ nombre: nombre, imagen: imagen })
-```
-
-Luego la guardamos con la consideración de que si existe un error lo muestre en consola, y si la instancia ha sido creada se re direcciona automáticamente a la home.
-
-```javascript
-speciality.save(function(err) {
-	if (err) {
-		console.log(err);
-	} else {
-		res.redirect('/');
-	}
-}); 
-```
-
-La función completa a agregar en la sección peticiones es la siguiente.
 
 `server.js`
-```javascript 
+```javascript
 // PETICIONES
 ...
-// Creacion de una instancia mediante valores en url
+// Creacion de una instancia mediante consulta en url
+server.get('/query/',function(req,res){
+
+}
+```
+
+Luego obtendremos estas variables enviadas en la url como consultas, cuando una variable es colocada en la url como consulta, se utiliza la sintaxis `req.query` para obtenerla.
+
+`server.js`
+```javascript
+// PETICIONES
+...
+// Creacion de una instancia mediante consulta en url
+server.get('/query/',function(req,res){
+	//Obtencion de consultas de la url
+	var nombre = req.query.nombre;
+	var imagen = req.query.imagen;
+}
+```
+
+Luego la guardamos utilizamos el mismo código de la consulta anterior.
+
+```javascript
+// PETICIONES
+...
+// Creación de una instancia mediante consulta en url
 server.get('/agregar/:nombre/:imagen/',function(req,res){
-	var nombre = req.params.nombre;
-	var imagen = req.params.imagen;
-	var speciality = new Speciality({ nombre: nombre, imagen: imagen })
+	...
+	//Guardar instancia del modelo
 	speciality.save(function(err) {
 		if (err) {
 			console.log(err);
 		} else {
+			// Redireccion a home
 			res.redirect('/');
 		}
-	});
+	}); 
+}
+
+```
+`server.js`
+
+La petición quedaría de la siguiente forma
+
+`server.js`
+```javascript
+// PETICIONES
+...
+// Creación de una instancia mediante consulta en url
+server.get('/query/',function(req,res){
+	//Obtencion de consultas de la url
+	var nombre = req.query.nombre;
+	var imagen = req.query.imagen;
+	// Creacion de una instancia mediante valores en url
+	var speciality = new Speciality({ nombre: nombre, imagen: imagen })
+	//Guardar instancia del modelo
+	speciality.save(function(err) {
+		if (err) {
+			console.log(err);
+		} else {
+			// Redireccion a home
+			res.redirect('/');
+		}
+	});	
 });
 ```
 
-Ahora corremos el servidor y en la barra de direcciones del navegador colocamos:
+Detenemos y volvemos a correr el servidor con `node server`.
+
+Colocamos las siguientes peticiones en el navegador
 
 `navegador`
 ```
-http://localhost:8000/agregar/FRONTEND/frontend.png
+http://localhost:8000/query/?nombre=ANDORID&imagen=android.png
 ```
 
-Si todo ha salido normal nos va a dirigir a la página principal y parecerá que nada a cambiando, pero abramos una consola nueva y ejecutemos mongo
+`navegador`
+```
+http://localhost:8000/query/?nombre=ALGORITMOS&imagen=algoritmos.png
+```
+
+Ahora ya podemos visualizar nuestras 5 categorías.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/todosdb.PNG">
+</p>
 
 ## Consulta en MongoDB
 
-`consola`
-```
-mongo
-```
-
-Comprobar que la base de datos ha sido creada en mongo
-
-`consola mongo`
-```
-show dbs
-```
-
-Aqui aparecera la nueva colección con el nombre que le asignamos de 'hackspace', le indicamos que queremos trabajar con ella.  
+En la consola de mongoDB asegúrate de estar usando la base de datos hackspace.
 
 `consola mongo`
 ```
 use hackspace
 ```
 
-Para ver las colección ha sido creada ejecutamos show collections
+Si seguimos usando el comando `findOne` solo traerá uno, por ello utilizaremos el comando `find()` para obtener todos y el comando `pretty()` para una mejor visualización.
 
 `consola mongo`
 ```
-show collections
-```
-
-Aquí vemos que mongodb a pluralizado nuestra colección llamada speciality ha tomado el nombre de specialities.
-
-Para ver el contenido recién añadido de la colección usamos el siguiente comando.
-
-`consola mongo`
-```
-db.specialities.findOne()
+db.specialities.find().pretty()
 ```
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/primerainstancia.PNG">
+  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/todosdbconsola.PNG">
 </p>
 
-Como se observa se ha creado la primera instancia de la colección de spesiality. 
+Genial ahora tenemos una colección completa en mongoDB y la estamos mostrando en un template.
 
-Los valores que le indicamos que colocara por defecto también han sido creados.
+Recuerdas aquel grafico del servidor con base de datos, vamos a repasarlo para entender todo lo que hemos avanzado.
 
-Automáticamente mongo crea un Id único para esta instancia además de una versión '__v'.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/web_base de datos.jpg">
+</p>
+
+1. El navegador web solicita la página dinámica. 
+2. El servidor web localiza la página y la envía al servidor de aplicaciones. 
+3. El servidor de aplicaciones busca instrucciones en la página. 
+4. El servidor de aplicaciones envía la consulta al controlador de la base de datos. 
+5. El controlador ejecuta la consulta en la base de datos.
+6. La información requerida se devuelve al controlador. 
+7. El controlador pasa la información al servidor de aplicaciones. 
+8. El servidor de aplicaciones inserta los datos en una plantilla y luego pasa la página final al servidor web. 
+9. El servidor Web envía la página finalizada al navegador solicitante. 
+
+
