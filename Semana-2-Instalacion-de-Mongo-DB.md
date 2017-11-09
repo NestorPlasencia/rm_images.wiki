@@ -11,20 +11,20 @@ Imaginemos que tenemos una colección a la que llamamos Personas. Un documento p
 `ejemplo`
 ```javascript
 {
-  Nombre: "Pedro",
-  Apellidos: "Martínez Campo",
-  Edad: 22,
-  Aficiones: ["fútbol","tenis","ciclismo"],
-  Amigos: [
-   {
-     Nombre:"María",
-     Edad:22
-   },
-   {
-     Nombre:"Luis",
-     Edad:28
-   }
-  ]
+	Nombre: "Pedro",
+	Apellidos: "Martínez Campo",
+	Edad: 22,
+	Aficiones: ["fútbol","tenis","ciclismo"],
+	Amigos: [
+		{
+			Nombre:"María",
+		 	Edad:22
+		},
+		{
+			Nombre:"Luis",
+			Edad:28
+		}
+	]
 }
 ```
 
@@ -33,9 +33,9 @@ El documento anterior es un clásico documento JSON. Tiene strings, arrays, subd
 `ejemplo`
 ```javascript
 {
-  Nombre: "Luis",
-  Estudios: "Administración y Dirección de Empresas",
-  Amigos:12
+	Nombre: "Luis",
+	Estudios: "Administración y Dirección de Empresas",
+	Amigos:12
 }
 ```
 
@@ -70,7 +70,7 @@ Este [tutorial](https://medium.com/@01luisrene/como-agregar-variables-de-entorno
 
 Si hiciste la instalacion por defecto esta es la carpeta que tienes que agregar.
 
-`Explorador de archivos`
+`dirección`
 ```
 C:\Program Files\MongoDB\Server\3.4\bin\
 ```
@@ -92,7 +92,7 @@ Esto levantara el servidor de mongo que por defecto corre en el puerto 27017, es
 ```
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/mongod.PNG">
+	<img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/mongod.PNG">
 </p>
 
 Sin cerrar la consola anterior, en una nueva consola ejecutamos el comando mongo
@@ -119,7 +119,7 @@ use local
 ```
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/comandosmongo.PNG">
+	<img src="https://raw.githubusercontent.com/NestorPlasencia/rm_images/master/comandosmongo.PNG">
 </p>
 
 Para salir de la consola solo presionamos Ctrl + C
