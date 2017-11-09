@@ -105,7 +105,7 @@ Y para que este modelo pueda ser utilizado en otros archivos tenemos que exporta
 module.exports = mongoose.model('speciality', specialitySchema)
 ```
 
-## Almacenando información de una petición. 
+## Almacenando información mediante parametros. 
 
 Ahora vamos a crear una instancia de este modelo y así poder crear la base de datos en mongoDB.
 
@@ -123,33 +123,70 @@ En la sección de peticiones agregamos una ruta que nos permitirá pasar los par
 
 Esta url posee la siguiente sintaxis:
 
-```javascript
+```
 /agregar/:nombre/:imagen/
 ```
 
-Luego obtendremos estas variables enviadas en la url como parámetros.
-
+`server.js`
 ```javascript
-var nombre = req.params.nombre;
-var imagen = req.params.imagen;
+// PETICIONES
+...
+// Creacion de una instancia mediante valores en url
+server.get('/agregar/:nombre/:imagen/',function(req,res){
+
+}
+```
+
+Luego obtendremos estas variables enviadas en la url como parámetros, cuando una variable es colocada en la url se utiliza la sintaxis `req.params` para obtenerlos.
+
+`server.js`
+```javascript
+// PETICIONES
+...
+// Creacion de una instancia mediante valores en url
+server.get('/agregar/:nombre/:imagen/',function(req,res){
+	//Obtencion de parametros de url
+	var nombre = req.params.nombre;
+	var imagen = req.params.imagen;
+}
 ```
 
 Para crear la instancia y pasarle la información obtenida en la url.
 
 ```javascript
-var speciality = new Speciality({ nombre: nombre, imagen: imagen })
+// PETICIONES
+...
+// Creacion de una instancia mediante valores en url
+server.get('/agregar/:nombre/:imagen/',function(req,res){
+	...
+	//Crear una instancia del modelo speciality
+	var speciality = new Speciality({ nombre: nombre, imagen: imagen })
+}
+
 ```
 
 Luego la guardamos con la consideración de que si existe un error lo muestre en consola, y si la instancia ha sido creada se re direcciona automáticamente a la home.
 
 ```javascript
-speciality.save(function(err) {
-	if (err) {
-		console.log(err);
-	} else {
-		res.redirect('/');
-	}
-}); 
+// PETICIONES
+...
+// Creacion de una instancia mediante valores en url
+server.get('/agregar/:nombre/:imagen/',function(req,res){
+	...
+	//Guardar instancia del modelo
+	speciality.save(function(err) {
+		if (err) {
+			console.log(err);
+		} else {
+			// Redireccion a home
+			res.redirect('/');
+		}
+	}); 
+}
+
+```
+```javascript
+
 ```
 
 La función completa a agregar en la sección peticiones es la siguiente.
@@ -160,20 +197,24 @@ La función completa a agregar en la sección peticiones es la siguiente.
 ...
 // Creacion de una instancia mediante valores en url
 server.get('/agregar/:nombre/:imagen/',function(req,res){
+	//Obtencion de parametros de url
 	var nombre = req.params.nombre;
 	var imagen = req.params.imagen;
+	// Creacion de una instancia mediante valores en url
 	var speciality = new Speciality({ nombre: nombre, imagen: imagen })
+	//Guardar instancia del modelo
 	speciality.save(function(err) {
 		if (err) {
 			console.log(err);
 		} else {
+			// Redireccion a home
 			res.redirect('/');
 		}
 	});
 });
 ```
 
-Ahora corremos el servidor y en la barra de direcciones del navegador colocamos:
+Ahora corremos el servidor con `node server` y en la barra de direcciones del navegador colocamos:
 
 `navegador`
 ```
