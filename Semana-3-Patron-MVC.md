@@ -229,6 +229,29 @@ Finalmente pasamos el servidor del archivo server.js, importando así las rutas 
 require('./routers')(server);
 ```
 
+El proyecto quedara estructurado de la siguiente manera.
+
+`estructura del proyecto`
+```
+hackspace
+├─controlers
+│   main.js
+├─models
+│   speciality.js  
+│   user.js		     
+├─node_modules
+├─public
+│   ...
+├─routers
+│   index.js
+└─views
+    especialidades.html
+    formulario.html
+  package.json	
+  server.js
+``` 
+
+
 Iniciamos el servidor con `node server` si la navegación es correcta, significa que las rutas `route('/').get` y `route('/formulario/').get` está funcionando correctamente.
 
 Para comprobar la ruta `route('/agregar/:nombre/:imagen/').get` hacemos la siguiente petición en el navegador.
