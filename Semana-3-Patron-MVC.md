@@ -255,7 +255,7 @@ http://localhost:8000/query/?nombre=ANDROID2&imagen=android.png
 	<img src="https://lh6.googleusercontent.com/0rzbFV11yWda2JlrjGtgaCiCctCcafDQU-hp79uGE3is88ohEA2mWuiG4igUiJ4G5CQV-fN48nKbnJSwgLjkshChAC1GItmAh-mANvXDRjlcfx86rz3ZOLnnQY0m8EFT29tk3Jlr">
 </p>
 
-Finalmente para comprobar `route('/formulario/').get` llenamos el formulario con un nuevo usuario.
+Finalmente para comprobar `route('/formulario/').post` llenamos el formulario con un nuevo usuario.
 
 
 <p align="center">
