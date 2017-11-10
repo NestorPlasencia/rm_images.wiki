@@ -237,18 +237,16 @@ En `Body` vamos a enviar 2 propiedades:
 	
 Enviamos la peticion.
 
+<p align="center">
+	<img src="https://lh5.googleusercontent.com/CTHHP5Ta4e7Yng_JYMI40FzZgIKbTmpGk9isCIQ1N_Uk0FMpBs1jA5shA6XZCKS8iOaM66aexvq-Ck_fS76vhdZTELAgntWtpNaZZ8tjGax0CzjFHpaCI9vgLZ_Uu-zIhH0bexzK">
+</p>
 
+Nos responde con `success:true` y con los datos del nuevo registro.
 
 <p align="center">
 	<img src="https://lh3.googleusercontent.com/oMtJmaYexKq6gcLXmt3_yTMaOyzaISH_GR6D9jlmo5yclnLGB4uUbx6ZdOq6J68PDcE2LS2OYv3Ow9xNTHD5aCG_3QQbZRunQtOiKcy6Vn-iEZVC86KkR5pWxbjtuuCif4Y4u3DC">
 </p>
 
-
-Nos responde con `success:true` y con los datos del nuevo registro.
-
-<p align="center">
-	<img src="https://lh5.googleusercontent.com/CTHHP5Ta4e7Yng_JYMI40FzZgIKbTmpGk9isCIQ1N_Uk0FMpBs1jA5shA6XZCKS8iOaM66aexvq-Ck_fS76vhdZTELAgntWtpNaZZ8tjGax0CzjFHpaCI9vgLZ_Uu-zIhH0bexzK">
-</p>
 
 Si ahora intentamos enviar en el `Body`
 
