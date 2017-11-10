@@ -57,7 +57,7 @@ hackspace
 En este archivo vamos a extraer todas las peticiones del archivo server.js, ya que estas son las encargadas del flujo de la información y componen al controlador de nuestra aplicación. Con esto nuestro archivo server.js estará mejor estructurado y solo con lo necesario para iniciar y configurar el servidor.
 
 `controllers/main.js`
-```
+```javascript
 // PETICIONES
 
 // Cuando exista una petición en el servidor  
@@ -150,7 +150,7 @@ router.route('/')
 
 
 `controllers/main.js`
-```
+```javascript
 ...
 // PETICIONES
 
@@ -204,7 +204,7 @@ hackspace
 Aquí importamos lo exportado en el controlador main y crearemos una función donde haremos que sea usado por el servidor, finalmente exportamos para ser utilizado en el servidor.
 
 `controllers/main.js`
-```
+```javascript
 'use strict'
 
 //REQUERIMIENTOS
