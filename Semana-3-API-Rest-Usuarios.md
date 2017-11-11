@@ -1,4 +1,4 @@
-## API Rest User
+# API Rest User
 
 Primero creamos un archivo user.js en la carpeta api.
 
@@ -55,11 +55,11 @@ A diferencia de las rutas del controlador esta tambien llevara un parámetro con
 
 Las operaciones que vamos a tener disponibles serán las conocidas como CRUD, que responde a las siglas en inglés (Create, Read, Update and Delete), Crear, Leer, Actualizar y Eliminar. Se refiere a las operaciones que se pueden realizar en una base de datos.
 
-### READ
+## READ
 
 Esta es la operación más simple y se aplica a toda la colección users o a un registro en particular, con el método `get`
 
-#### Toda la colección
+### Toda la colección
 
 Aquí no vemos mayor diferencia con la operación creada en speciality
 
@@ -151,7 +151,7 @@ http://localhost:8000/api/users
 Como vemos ahora solo se envia la informacion deseada.
 
 
-#### Un solo registro en particular
+### Un solo registro en particular
 
 Ahora vamos a hacer una operación Read pera para un usuario en particular.
 
@@ -204,11 +204,11 @@ http://localhost:8000/api/users/NestorPlasencia
 Nos brinda solo la información del usuario NestorPlasencia
 
 
-### CREATE
+## CREATE
 
 La operación de crear sólo puede ser aplicada a la colección en general, mediante el método `post`
 
-#### Toda la colección
+### Toda la colección
 
 En esta operación la información será enviada en el body.
 
@@ -409,15 +409,15 @@ Si actualizamos el navegador vemos que el registro en la especialidad y el conte
 	<img src="https://lh5.googleusercontent.com/FYBah2okbiLB3UqEvUiLt_rtksdU18qfPDhHBTGCH7tW81b-qkaCDPTisXoSe1HOWQhjrt-7y1oesIVzoo9YaKDzsb_tWgKAcY_Psx2TDWpv9RnzrF01_gMtHAPJY8cujg7dzXp5">
 </p>
 
-### UPDATE
+## UPDATE
 
 La operación de actualizar solo puede ser aplicada a un registro en particular, mediante el método `put`
 
-#### Un solo registro en particular
+### Un solo registro en particular
 
 En esta operación al igual que el método post la información es enviada en el body.
 
-##### Email
+#### Email
 
 Primero vamos a actualizar el email
 
@@ -501,7 +501,7 @@ Enviamos la peticion.
 
 Observamos que email ha sido cambiado.
 
-##### Contraseña
+#### Contraseña
 
 Ahora vamos a cambiar la contraseña
 `api/user.js`
@@ -567,7 +567,7 @@ Observamos que la nueva encriptación es totalmente distinta a la anterior.
 
 `$2a$10$l3peFxKK57J45UBdWMRBYeD3Bg5ZwYkTUtRkdNecdJJAX2iUXMG4C`
 
-##### Nombres
+#### Nombres
 
 Ahora vamos a cambiar la nombres
 
@@ -663,7 +663,7 @@ Observamos que los nombres han sido alterados en este registro. Para comprobar q
 
 Efectivamente en el listado también ha sido alterados.
 
-##### Username
+#### Username
 
 Ahora vamos a cambiar el username
 
@@ -758,7 +758,7 @@ http://localhost:8000/api/specialities/BACKEND
 Efectivamente en el listado también ha sido alterado el username.
 
 
-##### Especialidad
+#### Especialidad
 
 Ahora vamos a cambiar la especialidad
 
@@ -1137,11 +1137,11 @@ No temas para eliminar es mucho más sencillo.
 
 
 
-### DELETE
+## DELETE
 
 La operación de eliminar solo puede ser aplicada a un registro en particular, mediante el método `delete`
 
-#### Un solo registro en particular
+### Un solo registro en particular
 
 Aquí no enviaremos nada más que el username del registro que queremos eliminar
 
