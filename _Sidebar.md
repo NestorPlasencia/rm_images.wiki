@@ -12,3 +12,10 @@
 * [Almacenamiento y Consulta](https://github.com/NestorPlasencia/rm_images/wiki/Semana-2-Almacenamiento-y-Consulta)
 * [Formularios](https://github.com/NestorPlasencia/rm_images/wiki/Semana-2-Formularios)
 * [Reto 2](https://github.com/NestorPlasencia/rm_images/wiki/Semana-2-Reto)
+
+# Semana 3
+* [Modelo-Vista-Controlador](https://github.com/NestorPlasencia/rm_images/wiki/Semana-3-Patron-MVC) 
+* [Especialidad API Rest](https://github.com/NestorPlasencia/rm_images/wiki/Semana-3-API-Rest-Especialidades)
+* [Usuario API Rest](https://github.com/NestorPlasencia/rm_images/wiki/Semana-3-API-Rest-Usuarios)
+* [Middlewares](https://github.com/NestorPlasencia/rm_images/wiki/Semana-3-Middlewares)
+* [Reto 3](https://github.com/NestorPlasencia/rm_images/wiki/Semana-3-Reto)
