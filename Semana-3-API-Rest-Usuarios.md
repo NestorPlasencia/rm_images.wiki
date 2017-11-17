@@ -171,7 +171,7 @@ router.route('/users/:username')
 		// Obtencion de parametros de url
 		var username = req.params.nombre;
 		// Busqueda de resgitro particular
-		Speciality.findOne({username:username})
+		User.findOne({username:username})
 		.then( function(usuario) {
 			// Seleccion de informacion a servir
 			var user = {
