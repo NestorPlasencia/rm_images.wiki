@@ -31,7 +31,7 @@ La primera tarea es crear una petición que te trabaje con la información únic
 
 `postman`
 ```
-http://localhost:8000/api/carlos/
+http://localhost:8000/api/:nombres/
 ```
 
 ```
@@ -74,7 +74,7 @@ La última tarea es crear una petición para un amigo en particular de Carlos.
 
 `postman`
 ```
-http://localhost:8000/api/amigos/Nestor Plasencia
+http://localhost:8000/api/amigos/:nombres
 ```
 
 
