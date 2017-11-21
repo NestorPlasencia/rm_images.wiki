@@ -14,7 +14,15 @@ Aquí encontrarás una serie de artículos y tutoriales que te ayudarán a compl
 
 ## Semana 2
 * [Instalación de Mongo DB](https://github.com/NestorPlasencia/rm_images/wiki/Semana-2-Instalacion-de-Mongo-DB)
+* [Alternativa a MongoDB mLab](https://github.com/NestorPlasencia/rm_images/wiki/Semana-2-mLab)
 * [Esquemas y Modelos](https://github.com/NestorPlasencia/rm_images/wiki/Semana-2-Esquemas-y-Modelos)
 * [Almacenamiento y Consulta](https://github.com/NestorPlasencia/rm_images/wiki/Semana-2-Almacenamiento-y-Consulta)
 * [Formularios](https://github.com/NestorPlasencia/rm_images/wiki/Semana-2-Formularios)
 * [Reto 2](https://github.com/NestorPlasencia/rm_images/wiki/Semana-2-Reto)
+
+## Semana 3
+* [Modelo-Vista-Controlador](https://github.com/NestorPlasencia/rm_images/wiki/Semana-3-Patron-MVC) 
+* [Especialidad API Rest](https://github.com/NestorPlasencia/rm_images/wiki/Semana-3-API-Rest-Especialidades)
+* [Usuario API Rest](https://github.com/NestorPlasencia/rm_images/wiki/Semana-3-API-Rest-Usuarios)
+* [Middlewares](https://github.com/NestorPlasencia/rm_images/wiki/Semana-3-Middlewares)
+* [Reto 3](https://github.com/NestorPlasencia/rm_images/wiki/Semana-3-Reto)
