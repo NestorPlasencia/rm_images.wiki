@@ -52,6 +52,14 @@ El nombre de la base de datos va definido en la función connect, en este ejempl
 'mongodb://localhost/hackspace'
 ```
 
+Si estas usando mLab la dirección sera la siguiente.
+
+`especificación`
+```
+mongodb://<dbuser>:<dbpassword>@ds<projectnumber>.mlab.com:<projectnumber>/hackspace
+```
+
+
 ## Creación de Modelos y Esquemas
 
 Todo en mongoose inicia con un esquema, aquí es donde definimos la forma de la entidad y las propiedades dentro de esta.  
@@ -185,9 +193,6 @@ server.get('/agregar/:nombre/:imagen/',function(req,res){
 }
 
 ```
-```javascript
-
-```
 
 La función completa a agregar en la sección peticiones es la siguiente.
 
@@ -214,7 +219,29 @@ server.get('/agregar/:nombre/:imagen/',function(req,res){
 });
 ```
 
-Ahora corremos el servidor con `node server` y en la barra de direcciones del navegador colocamos:
+## Nota: Desde ahora trabajaremos con tres consolas en paralelo la primera sera la que corra el servidor de la base de datos, (sino estas usando mLab).
+
+`consola`
+```
+mongod
+```
+
+La segunda sera la consola de mongo (Si estas usando mLab esta consola no sera necesaria, pero todo lo que este especificado como consola mongo, lo podras visualizar en tu dashboard de mLab).
+
+`consola`
+```
+mongo
+```
+
+Y la tercera donde haremos las instalaciones y correremos nuestro servidor local.
+
+`consola`
+```
+node server
+```
+
+
+Ahora corremos el servidor con `node server`, y en la barra de direcciones del navegador colocamos:
 
 `navegador`
 ```
