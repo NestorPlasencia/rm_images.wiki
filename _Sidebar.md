@@ -7,7 +7,8 @@
 * [Reto 1](https://github.com/NestorPlasencia/rm_images/wiki/Semana-1-Reto)
 
 # Semana 2
-* [Instalación de Mongo DB](https://github.com/NestorPlasencia/rm_images/wiki/Semana-2-Instalacion-de-Mongo-DB)
+* [Instalación de MongoDB](https://github.com/NestorPlasencia/rm_images/wiki/Semana-2-Instalacion-de-Mongo-DB)
+* [Alternativa a MongoDB mLab](https://github.com/NestorPlasencia/rm_images/wiki/Semana-2-mLab)
 * [Esquemas y Modelos](https://github.com/NestorPlasencia/rm_images/wiki/Semana-2-Esquemas-y-Modelos)
 * [Almacenamiento y Consulta](https://github.com/NestorPlasencia/rm_images/wiki/Semana-2-Almacenamiento-y-Consulta)
 * [Formularios](https://github.com/NestorPlasencia/rm_images/wiki/Semana-2-Formularios)
