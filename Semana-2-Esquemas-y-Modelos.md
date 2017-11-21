@@ -219,7 +219,9 @@ server.get('/agregar/:nombre/:imagen/',function(req,res){
 });
 ```
 
-## Nota: Desde ahora trabajaremos con tres consolas en paralelo la primera sera la que corra el servidor de la base de datos, (sino estas usando mLab).
+## Nota: Desde ahora trabajaremos con tres consolas en paralelo.
+
+La primera sera la que corra el servidor de la base de datos, (sino estas usando mLab).
 
 `consola`
 ```
