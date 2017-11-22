@@ -57,7 +57,7 @@ Ahora cuando enlaces la base de datos a mongoose ya no colocaras la dirección d
 
 `especificación`
 ```
-mongodb://<dbuser>:<dbpassword>@ds<projectnumber>.mlab.com:<projectnumber>/hackspace
+mongodb://<dbuser>:<dbpassword>@ds<projectnumber1>.mlab.com:<projectnumber2>/hackspace
 ```
 
 ## Nota: Todos los comandos realizados en la consola de mongo, tendrán que hacerse manualmente en tu cuenta de mLab.
