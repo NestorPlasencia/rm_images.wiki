@@ -56,7 +56,7 @@ Si estas usando mLab la dirección sera la siguiente.
 
 `especificación`
 ```
-mongodb://<dbuser>:<dbpassword>@ds<projectnumber>.mlab.com:<projectnumber>/hackspace
+'mongodb://<dbuser>:<dbpassword>@ds<projectnumber1>.mlab.com:<projectnumber2>/hackspace'
 ```
 
 
