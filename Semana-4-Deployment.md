@@ -61,10 +61,10 @@ Agregamos esta versión en archivo package.json, como propiedad engines
 ```
 {
 ...
-	"description": "",
-	"engines": {
-	    	"node": "6.11.3"
-		},
+  "description": "",
+  "engines": {
+    "node": "6.11.3"
+  },
 ...
 }
 ```
@@ -75,10 +75,10 @@ Ahora vamos a agregar el comando start, en los scripts del package.json
 ```
 {
 ...
-	"scripts": {
-		...
-	 	"start": "node server.js"
-	},
+  "scripts": {
+    ...
+    "start": "node server.js"
+  },
 ...
 }
 ```
@@ -148,9 +148,9 @@ heroku local web
 
 ## Exportacion e Importacion de Base de datos.
 
-Si no trabajaste con mLab yb tu base datos la tienes en local, vamos a exportarla.
+Si no trabajaste con mLab y tu base datos la tienes en local, vamos a exportarla.
 
-Primero abre una consola de cmder `como administrador` y recuerda donde instalaste mongo, y  en la consola ejecuta el comando hacia la dirección, si estas en ubuntu usa el famoso sudo.
+Primero abre una consola de cmder `como administrador` y recuerda donde instalaste mongo, en la consola ejecuta el comando cd hacia la dirección.
 
 `consola`
 ```
@@ -264,7 +264,7 @@ heroku create <nombre de la app>
 	<img src="https://lh5.googleusercontent.com/Fx3K0IWTpX6jP63XRFaU3qMD9dcLpGncsmf4XiH9UW_WZn0fUUJ8fgfDwhb7dtezSmtc4f1368SeJEe5f9rfoxMLTwp_CAvNvPcnLUvY4xcMT1mohGaTi9OofsIv6U4xgcaanLOG">
 </p>
 
-Hay que enlazar nuestro repositorio a la app recién creada
+Hay que enlazar nuestro repositorio a la app recién creada.
 
 `consola`
 ```
