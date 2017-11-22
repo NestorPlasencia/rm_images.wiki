@@ -227,7 +227,7 @@ git add .
 
 `consola`
 ```
-git commit -m “subir a heroku”
+git commit -m "subir a heroku"
 ```
 Ponemos nuestras credenciales de heroku
 
