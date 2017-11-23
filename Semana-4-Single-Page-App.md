@@ -760,7 +760,8 @@ Cuando demos click al botón `+ Agregar` ejecutará la función `v-on:click="mos
       <span>&nbsp&nbsp Agregar</span>
     </button>
   </div>
-</div>     
+</div>
+</script>     
 ```
 
 Agregamos esta función en los métodos de app_usuario.
