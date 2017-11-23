@@ -310,8 +310,7 @@ Para los usuarios inscritos creamos otra etiqueta template que realizara una seg
 Recarguemos el navegador
 
 <p align="center">
-  <img src="https://lh4.googleusercontent.com/R6W4EE7w7t-s_2Hc1q-HV3Tyfq6qCanLXlxReG_izls-kQhCNtCn8bskkzCWAKOslA_ZRfulaHG5PVg_5OmGjHvZ1HbFPqv4Qlsu8kxBzPIqteHRewMfe5t0kZXWQ_klzqBtw8v5
-">
+  <img src="https://lh4.googleusercontent.com/R6W4EE7w7t-s_2Hc1q-HV3Tyfq6qCanLXlxReG_izls-kQhCNtCn8bskkzCWAKOslA_ZRfulaHG5PVg_5OmGjHvZ1HbFPqv4Qlsu8kxBzPIqteHRewMfe5t0kZXWQ_klzqBtw8v5">
 </p>
 
 Ahora tenemos toda la información visualizada sobre las especialidades.
