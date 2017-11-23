@@ -203,7 +203,7 @@ hackspace
 
 Aquí importamos lo exportado en el controlador main y crearemos una función donde haremos que sea usado por el servidor, finalmente exportamos para ser utilizado en el servidor.
 
-`controllers/main.js`
+`routers/index.js`
 ```javascript
 'use strict'
 
