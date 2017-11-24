@@ -32,7 +32,7 @@ Subiremos los cambios a heroku
 git add .
 ```
 ```
-git commit -m “add cors”
+git commit -m "add cors"
 ```
 ```
 git push heroku master
