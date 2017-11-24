@@ -160,7 +160,7 @@ Colocamos las siguientes peticiones en el navegador
 
 `navegador`
 ```
-http://localhost:8000/query/?nombre=ANDORID&imagen=android.png
+http://localhost:8000/query/?nombre=ANDROID&imagen=android.png
 ```
 
 `navegador`
