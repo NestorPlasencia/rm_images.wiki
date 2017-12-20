@@ -778,6 +778,89 @@ void httpRequest(int valor) {
 }
 ```
 
+`NodeMCU`
+```cpp
+#include <ESP8266HTTPClient.h>
+#include <ESP8266WiFi.h>
+#include <WiFiClientSecure.h>
+
+const char* ssid = "Autonom0";
+const char* password = "UPAO:2016";
+
+WiFiClientSecure client;
+//WiFiClient client;
+WiFiServer server(80);
+
+void setup()  {
+
+  Serial.begin(115200);
+  while (!Serial) {
+    ;
+  }
+
+  Serial.println("Nos hemos conectado serialmente");
+
+  Serial.print("Conectandose a red : ");
+  Serial.println(ssid);
+  WiFi.begin(ssid, password); 
+  
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+  
+  Serial.println("");
+  Serial.println("WiFi conectado");
+
+  server.begin(); //Iniciamos el servidor
+  Serial.println("Servidor Iniciado");
+  Serial.println("Ingrese desde un navegador web usando la siguiente IP:");
+  Serial.println(WiFi.localIP()); //Obtenemos la IP
+  
+}
+
+
+void enviar_nube(String data) {
+  long now;
+  char host[] = "tallerhackspace.herokuapp.com";
+  String URL = "/api/registros/";
+  String datos = "valor=" + String(data);
+  int longitud = datos.length();
+  String content =  "Content-Length:" +  String(longitud);
+
+  if (client.connect(host, 443)) {
+    Serial.println("connected");
+
+    Serial.println(URL);
+    client.println("POST " + URL + " HTTP/1.1");
+    client.print("Host: "); client.println(host);
+    client.println("User-Agent: arduino/1.0");
+    client.println("Connection: close");
+    client.println("Content-Type: application/x-www-form-urlencoded");
+    client.println(content);
+    client.println("");
+    client.println(datos);
+    client.println("");
+    int now = millis();
+    while (millis() - now < 1500) {
+      while (client.available()) {
+        char c = client.read();
+        //Serial.print(c);
+      }  
+    }
+  }
+}
+
+void loop () {
+
+    String dataString = "";
+    int sensorValue = analogRead(A0); //Lectura del ADC 
+    dataString += String(sensorValue);
+    Serial.println(dataString);
+    enviar_nube(dataString);
+ 
+}
+```
 
 ### READ
 
